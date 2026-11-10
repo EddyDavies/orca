@@ -28,6 +28,9 @@ vi.mock('@/components/native-chat/composer/focus/native-chat-composer-focus-inte
   })
 }))
 vi.mock('sonner', () => ({ toast: { error: vi.fn(), message: vi.fn() } }))
+vi.mock('./terminal-pane/input/focus/focus-terminal-tab-surface', () => ({
+  focusTerminalTabSurface: vi.fn()
+}))
 
 function pendingDetection(): {
   pendingAgent: Promise<TuiAgent | null>

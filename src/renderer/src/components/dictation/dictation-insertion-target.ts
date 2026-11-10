@@ -16,6 +16,8 @@ import {
 } from '../../../../shared/dictation-transcript-spacing'
 import { focusedBrowserPageId } from '@/hooks/resolve-zoom-target'
 import { DICTATION_FOCUS_INPUT_EVENT } from './dictation-control-events'
+import { pendingTerminalTabFocus } from '@/components/terminal-pane/input/focus/focus-terminal-tab-surface'
+import { pendingNativeChatComposerFocus } from '@/components/native-chat/composer/focus/native-chat-composer-focus-intent'
 
 /** Each returns whether the text landed. */
 type ComposerInsert = (text: string) => boolean
@@ -63,6 +65,21 @@ export async function pressDictationTerminalEnter(
   stillQueued: () => boolean
 ): Promise<void> {
   await terminalTargets.get(target.tabId)?.pressEnter(target.paneId, stillQueued)
+}
+
+const TAB_FOCUS_HANDOFF_WAIT_MS = 1000
+
+/** A tab opened just before dictation takes focus frames later; capturing sooner targets the tab it left. */
+export async function tabFocusHandoffLanded(): Promise<void> {
+  const deadline = Date.now() + TAB_FOCUS_HANDOFF_WAIT_MS
+  const pending = (): Promise<void> | null =>
+    pendingNativeChatComposerFocus() ?? pendingTerminalTabFocus()
+  for (let handoff = pending(); handoff && Date.now() < deadline; handoff = pending()) {
+    await Promise.race([
+      handoff,
+      new Promise((resolve) => setTimeout(resolve, deadline - Date.now()))
+    ])
+  }
 }
 
 export function captureInsertionTarget(): DictationInsertionTarget | null {

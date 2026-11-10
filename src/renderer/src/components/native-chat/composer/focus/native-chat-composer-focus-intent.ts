@@ -19,6 +19,7 @@ const revealedComposerReclaims = new Map<
 >()
 type PendingComposerFocusRequest = {
   tabId: string | null
+  settled: Promise<void>
   cancel: () => void
   deliver: () => void
 }
@@ -32,6 +33,11 @@ export type NativeChatComposerFocusIntent = {
 
 export function getNativeChatComposerFocusRequestGeneration(): number {
   return focusRequestGeneration
+}
+
+/** Input that starts mid-handoff (dictation) waits on this so it lands in the new chat, not the tab it left. */
+export function pendingNativeChatComposerFocus(): Promise<void> | null {
+  return pendingFocusRequest?.settled ?? null
 }
 
 export function registerNativeChatComposerReclaim(
@@ -59,11 +65,16 @@ export function captureNativeChatComposerFocusIntent(): NativeChatComposerFocusI
     return { request: () => undefined, cancel: () => undefined }
   }
   const sourceOverlays = getOverlayFocusSources()
+  let settle = (): void => {}
+  const settled = new Promise<void>((resolve) => {
+    settle = resolve
+  })
   const cancel = (): void => {
     if (pendingFocusRequest !== pending) {
       return
     }
     pendingFocusRequest = null
+    settle()
     clearTimeout(timeout)
     unsubscribe()
     document.removeEventListener('pointerdown', cancel, true)
@@ -101,7 +112,7 @@ export function captureNativeChatComposerFocusIntent(): NativeChatComposerFocusI
       destination.reclaim(false, sources)
     }
   }
-  const pending: PendingComposerFocusRequest = { tabId: null, cancel, deliver }
+  const pending: PendingComposerFocusRequest = { tabId: null, settled, cancel, deliver }
   const unsubscribe = subscribeOverlayFocusChanges(deliver)
   const timeout = setTimeout(cancel, PENDING_FOCUS_MS)
   pendingFocusRequest = pending

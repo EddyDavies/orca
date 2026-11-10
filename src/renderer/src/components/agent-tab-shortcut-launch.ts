@@ -11,13 +11,14 @@ import {
   type AgentTabLaunchContext
 } from './agent-tab-launch-context'
 import type { TerminalAgentTabShortcut } from './terminal-agent-tab-shortcut'
+import { focusTerminalTabSurface } from './terminal-pane/input/focus/focus-terminal-tab-surface'
 
 function launchAgentTab(
   worktreeId: string,
   agent: TuiAgent,
   { groupId, focusIntent }: AgentTabLaunchContext
 ): void {
-  launchAgentInNewTab({
+  const result = launchAgentInNewTab({
     requestId: newAgentLaunchRequestId(),
     focusIntent,
     agent,
@@ -25,6 +26,9 @@ function launchAgentTab(
     groupId,
     launchSource: 'shortcut'
   })
+  if (result && !('refused' in result) && result.surface.kind === 'local-terminal') {
+    focusTerminalTabSurface(result.surface.tabId)
+  }
 }
 
 /** Launch a resolved new-agent-tab shortcut in the pane it was pressed in, waiting on detection if needed. */
