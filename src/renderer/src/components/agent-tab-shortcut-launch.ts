@@ -27,7 +27,7 @@ function launchAgentTab(
     launchSource: 'shortcut'
   })
   if (result && !('refused' in result) && result.surface.kind === 'local-terminal') {
-    focusTerminalTabSurface(result.surface.tabId)
+    focusTerminalTabSurface(result.surface.tabId, null, { refreshImeContext: true })
   }
 }
 
