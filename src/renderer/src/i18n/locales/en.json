@@ -1241,6 +1241,12 @@
       "about": {
         "title": "About",
         "version": "Orca {{version}}"
+      },
+      "newTabButton": {
+        "title": "New tab button",
+        "description": "What clicking + in the tab bar does. Shift-click or right-click always opens the menu.",
+        "menu": "Open the menu",
+        "terminal": "New terminal"
       }
     },
     "openInApp": {
@@ -21845,6 +21851,12 @@
     },
     "dictation": {
       "stoppedAfterSilenceSeconds": "Stopped after {{seconds}} seconds of silence"
+    },
+    "tabBar": {
+      "newTabButton": {
+        "terminalHint": "New terminal (Shift-click or right-click for more)",
+        "agentHint": "New {{agent}} agent (Shift-click or right-click for more)"
+      }
     }
   },
   "dashboardPopout": {

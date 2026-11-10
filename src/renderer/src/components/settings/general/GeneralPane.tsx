@@ -17,6 +17,7 @@ import { getGeneralEditorSearchDescriptors } from '../editor/general-editor-sear
 import { getGeneralSupportSearchEntries } from './general-support-search'
 import { getGeneralProjectRuntimeSearchEntries } from './project-runtime/general-project-runtime-search'
 import { RecentTabOrderControl } from '../appearance/RecentTabOrderControl'
+import { NewTabButtonActionSetting } from './NewTabButtonActionSetting'
 import { matchesSettingsSearch, type SettingsSearchEntry } from '../search/settings-search'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
@@ -172,6 +173,11 @@ function GeneralRootSettings({
           <RecentTabOrderControl
             ctrlTabOrderMode={settings.ctrlTabOrderMode ?? 'mru'}
             keywords={getTabOrderControlSearchKeywords(tabsEntries)}
+            updateSettings={updateSettings}
+          />
+          <NewTabButtonActionSetting
+            settings={settings}
+            keywords={tabsEntries[2]?.keywords}
             updateSettings={updateSettings}
           />
           <SearchableSetting
