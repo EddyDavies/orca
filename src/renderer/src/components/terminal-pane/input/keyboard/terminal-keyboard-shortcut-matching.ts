@@ -4,9 +4,9 @@ import { buildTerminalSearchOptions } from '../../../terminal-search-options'
 import '../../../../../../shared/keybindings'
 import { keybindingMatchesAction } from '../../../../../../shared/keybindings/matching'
 import type {
+  KeybindingMatchOptions,
   KeybindingOverrides,
-  KeybindingPlatform,
-  TerminalShortcutPolicy
+  KeybindingPlatform
 } from '../../../../../../shared/keybindings/types'
 import { isFindQueryTooLarge } from '@/lib/text-search/find-query-bounds'
 
@@ -71,13 +71,14 @@ export function matchFileSearchShortcut(
   e: Pick<KeyboardEvent, 'key' | 'metaKey' | 'ctrlKey' | 'shiftKey' | 'altKey' | 'repeat'>,
   platform: KeybindingPlatform,
   keybindings?: KeybindingOverrides,
-  terminalShortcutPolicy: TerminalShortcutPolicy = 'orca-first'
+  { terminalShortcutPolicy, terminalShortcutOverrides }: KeybindingMatchOptions = {}
 ): boolean {
   if (e.repeat) {
     return false
   }
   return keybindingMatchesAction('sidebar.search.toggle', e, platform, keybindings, {
     context: 'terminal',
-    terminalShortcutPolicy
+    terminalShortcutPolicy: terminalShortcutPolicy ?? 'orca-first',
+    terminalShortcutOverrides
   })
 }

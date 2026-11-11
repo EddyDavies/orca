@@ -5,6 +5,7 @@ import type { PtyTransport } from '../../pty-transport/pty-transport-types'
 import type { MacOptionAsAlt } from './terminal-option-shortcut-policy'
 import type {
   KeybindingOverrides,
+  TerminalShortcutOverrides,
   TerminalShortcutPolicy
 } from '../../../../../../shared/keybindings/types'
 import type { PaneCwdMap } from '../../layout/split/resolve-split-cwd'
@@ -40,4 +41,5 @@ export type KeyboardHandlersDeps = {
   paneKittyKeyboardModesRef?: React.RefObject<Map<number, TerminalKittyKeyboardModeTracker>>
   keybindings?: KeybindingOverrides
   terminalShortcutPolicy?: TerminalShortcutPolicy
+  terminalShortcutOverrides?: TerminalShortcutOverrides
 }

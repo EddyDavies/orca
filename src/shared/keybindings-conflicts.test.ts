@@ -5,10 +5,43 @@ import {
   getEffectiveKeybindingsForAction,
   keybindingMatchesAction,
   resolveKeybindingOverrides,
-  getLegacySearchBindings
+  getLegacySearchBindings,
+  normalizeTerminalShortcutOverrides
 } from './keybindings'
 
 describe('keybindings', () => {
+  it('runs an action pinned to Orca from a terminal-first terminal', () => {
+    const cmdT = { key: 't', meta: true }
+    const terminalFirst = { context: 'terminal', terminalShortcutPolicy: 'terminal-first' } as const
+    expect(keybindingMatchesAction('tab.newTerminal', cmdT, 'darwin', {}, terminalFirst)).toBe(
+      false
+    )
+    expect(
+      keybindingMatchesAction(
+        'tab.newTerminal',
+        cmdT,
+        'darwin',
+        {},
+        {
+          ...terminalFirst,
+          terminalShortcutOverrides: { 'tab.newTerminal': 'orca' }
+        }
+      )
+    ).toBe(true)
+  })
+
+  it('keeps only known actions with a valid terminal owner', () => {
+    expect(
+      normalizeTerminalShortcutOverrides({
+        'tab.newTerminal': 'orca',
+        'sidebar.left.toggle': 'terminal',
+        'not.an.action': 'orca',
+        'tab.close': 'sometimes'
+      })
+    ).toEqual({ 'tab.newTerminal': 'orca', 'sidebar.left.toggle': 'terminal' })
+    expect(normalizeTerminalShortcutOverrides(['tab.newTerminal'])).toEqual({})
+  })
+
   it('keeps the inherited search chord available for terminal-first chat toggling', () => {
     const overrides = resolveKeybindingOverrides('win32', {}, getLegacySearchBindings('win32'))
     const ctrlShiftJ = { key: 'j', control: true, shift: true }

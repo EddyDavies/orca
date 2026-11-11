@@ -6,6 +6,7 @@ import {
 } from '../../shared/modifier-double-tap-detector'
 import {
   normalizeTerminalShortcutPolicy,
+  shouldNotifyTerminalShortcutCapture,
   type KeybindingMatchOptions
 } from '../../shared/keybindings'
 import {
@@ -36,6 +37,17 @@ export function installMainWindowShortcutRouting(args: {
 }): void {
   const { focus, mainWindow, opts, store } = args
   const doubleTapDetector = new ModifierDoubleTapDetector()
+  const focusedShortcutMatchOptions = (): KeybindingMatchOptions => {
+    const settings = store?.getSettings()
+    return {
+      context:
+        focus.isTerminalInputFocused() || focus.isFloatingTerminalInputFocused()
+          ? 'terminal'
+          : 'app',
+      terminalShortcutPolicy: normalizeTerminalShortcutPolicy(settings?.terminalShortcutPolicy),
+      terminalShortcutOverrides: settings?.terminalShortcutOverrides
+    }
+  }
 
   const dispatchResolvedWindowShortcutAction = (
     event: Electron.Event,
@@ -74,11 +86,12 @@ export function installMainWindowShortcutRouting(args: {
       return false
     }
 
+    const actionId = getWindowShortcutActionId(action)
     const capturedTerminalActionId =
-      focusedShortcutContext.context === 'terminal' &&
-      focusedShortcutContext.terminalShortcutPolicy === 'orca-first' &&
+      actionId &&
+      shouldNotifyTerminalShortcutCapture(actionId, focusedShortcutContext) &&
       windowShortcutActionCapturesTerminal(action)
-        ? getWindowShortcutActionId(action)
+        ? actionId
         : null
 
     // Hold and Auto need renderer keyup; consume only single-keydown toggles in main.
@@ -152,18 +165,10 @@ export function installMainWindowShortcutRouting(args: {
     }
 
     const keybindings = opts?.getKeybindings?.()
-    const terminalShortcutContext: KeybindingMatchOptions = {
-      context:
-        focus.isTerminalInputFocused() || focus.isFloatingTerminalInputFocused()
-          ? 'terminal'
-          : 'app',
-      terminalShortcutPolicy: normalizeTerminalShortcutPolicy(
-        store?.getSettings().terminalShortcutPolicy
-      )
-    }
+    const terminalShortcutContext = focusedShortcutMatchOptions()
     const appShortcutContext: KeybindingMatchOptions = {
-      context: 'app',
-      terminalShortcutPolicy: terminalShortcutContext.terminalShortcutPolicy
+      ...terminalShortcutContext,
+      context: 'app'
     }
 
     if (textInputOwnsComposition(input)) {
@@ -263,15 +268,7 @@ export function installMainWindowShortcutRouting(args: {
         zoomDirection,
         process.platform,
         opts?.getKeybindings?.(),
-        {
-          context:
-            focus.isTerminalInputFocused() || focus.isFloatingTerminalInputFocused()
-              ? 'terminal'
-              : 'app',
-          terminalShortcutPolicy: normalizeTerminalShortcutPolicy(
-            store?.getSettings().terminalShortcutPolicy
-          )
-        }
+        focusedShortcutMatchOptions()
       )
     ) {
       return

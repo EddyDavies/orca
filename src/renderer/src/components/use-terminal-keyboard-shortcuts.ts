@@ -14,7 +14,8 @@ export function useTerminalKeyboardShortcuts(controller: TerminalActivationContr
     handleNewTab,
     keybindings,
     mobileEmulatorEnabled,
-    terminalShortcutPolicy
+    terminalShortcutPolicy,
+    terminalShortcutOverrides
   } = controller
   useEffect(() => {
     if (!activeWorktreeId) {
@@ -42,6 +43,7 @@ export function useTerminalKeyboardShortcuts(controller: TerminalActivationContr
     handleCloseAllFiles,
     keybindings,
     mobileEmulatorEnabled,
-    terminalShortcutPolicy
+    terminalShortcutPolicy,
+    terminalShortcutOverrides
   ])
 }

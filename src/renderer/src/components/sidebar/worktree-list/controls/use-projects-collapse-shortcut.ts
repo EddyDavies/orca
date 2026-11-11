@@ -5,7 +5,10 @@ import { textFieldClaimsActionKey } from '@/lib/keyboard/text-field-shortcut-pol
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import { hasVisibleOverlay } from '@/lib/overlay-interaction/visible-overlay'
 import { showTerminalShortcutCaptureNotification } from '@/lib/notifications/terminal-shortcut-capture-notification'
-import { keybindingMatchesAction } from '../../../../../../shared/keybindings'
+import {
+  keybindingMatchesAction,
+  shouldNotifyTerminalShortcutCapture
+} from '../../../../../../shared/keybindings'
 import {
   ModifierDoubleTapDetector,
   toModifierDoubleTapEvent
@@ -60,12 +63,13 @@ export function useProjectsCollapseShortcut(enabled: boolean, onToggle: () => vo
         event.target.classList.contains('xterm-helper-textarea')
           ? 'terminal'
           : 'app'
-      const terminalShortcutPolicy = settings?.terminalShortcutPolicy
+      const matchOptions = {
+        context,
+        terminalShortcutPolicy: settings?.terminalShortcutPolicy,
+        terminalShortcutOverrides: settings?.terminalShortcutOverrides
+      } as const
       if (
-        !keybindingMatchesAction(ACTION_ID, input, platform, keybindings, {
-          context,
-          terminalShortcutPolicy
-        }) ||
+        !keybindingMatchesAction(ACTION_ID, input, platform, keybindings, matchOptions) ||
         textFieldClaimsActionKey(event, ACTION_ID) ||
         !canToggleProjects()
       ) {
@@ -73,7 +77,7 @@ export function useProjectsCollapseShortcut(enabled: boolean, onToggle: () => vo
       }
       event.preventDefault()
       event.stopPropagation()
-      if (context === 'terminal' && (terminalShortcutPolicy ?? 'orca-first') === 'orca-first') {
+      if (shouldNotifyTerminalShortcutCapture(ACTION_ID, matchOptions)) {
         showTerminalShortcutCaptureNotification({ actionId: ACTION_ID, platform, keybindings })
       }
       onToggle()

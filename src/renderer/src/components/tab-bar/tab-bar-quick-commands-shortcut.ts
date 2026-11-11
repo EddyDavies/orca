@@ -43,6 +43,7 @@ export function useTabBarQuickCommandsShortcut({
   const terminalShortcutPolicy = useAppStore(
     (s) => s.settings?.terminalShortcutPolicy ?? 'orca-first'
   )
+  const terminalShortcutOverrides = useAppStore((s) => s.settings?.terminalShortcutOverrides)
   const activeView = useAppStore((s) => s.activeView)
 
   // Why: every strip stays mounted for stable layout, but only the visible focused group owns shortcuts.
@@ -56,7 +57,8 @@ export function useTabBarQuickCommandsShortcut({
       const context = getQuickCommandsShortcutContext(target)
       return keybindingMatchesAction('tab.openQuickCommandsMenu', input, platform, keybindings, {
         context,
-        terminalShortcutPolicy
+        terminalShortcutPolicy,
+        terminalShortcutOverrides
       })
     }
     const toggleMenu = (e: KeyboardEvent): void => {
@@ -135,7 +137,15 @@ export function useTabBarQuickCommandsShortcut({
       removeAppKeyListener('keyup', onKeyUp)
       window.removeEventListener('blur', onBlur)
     }
-  }, [activeView, isFocused, keybindings, menuOpen, onOpenChange, terminalShortcutPolicy])
+  }, [
+    activeView,
+    isFocused,
+    keybindings,
+    menuOpen,
+    onOpenChange,
+    terminalShortcutPolicy,
+    terminalShortcutOverrides
+  ])
 
   useEffect(() => {
     if (!isFocused || activeView !== 'terminal') {

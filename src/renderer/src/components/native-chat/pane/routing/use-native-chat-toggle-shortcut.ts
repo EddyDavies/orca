@@ -71,7 +71,11 @@ export function useNativeChatToggleShortcut(worktreeId: string, isWorktreeActive
         return
       }
       const context = getKeybindingContext(e.target)
-      const options = { context, terminalShortcutPolicy: state.settings?.terminalShortcutPolicy }
+      const options = {
+        context,
+        terminalShortcutPolicy: state.settings?.terminalShortcutPolicy,
+        terminalShortcutOverrides: state.settings?.terminalShortcutOverrides
+      }
       if (
         matchesRecentTabSwitcherChord(input, platform, state.keybindings, options) ||
         (!input.isComposing &&

@@ -7,6 +7,7 @@ import type { DashboardCardTerminalInput } from '../../../../shared/dashboard-sn
 import {
   normalizeTerminalShortcutPolicy,
   type KeybindingOverrides,
+  type TerminalShortcutOverrides,
   type TerminalShortcutPolicy
 } from '../../../../shared/keybindings'
 
@@ -22,6 +23,7 @@ export type PreviewShortcutContext = {
   getKittyKeyboardFlags: () => number
   /** The user's policy for chords shared with shells and TUIs. */
   terminalShortcutPolicy: TerminalShortcutPolicy | null | undefined
+  terminalShortcutOverrides?: TerminalShortcutOverrides
 }
 
 /** Use pane input policy for preview bytes; return pane actions for caller handling and leave deferred TUI chords to xterm. */
@@ -47,6 +49,9 @@ export function resolvePreviewShortcutAction(
     () => hostPlatform === 'win32',
     // Preserve terminal-first tab.close aliases such as Ctrl+W word-kill, matching the pane.
     normalizeTerminalShortcutPolicy(context.terminalShortcutPolicy),
-    () => context.terminalInput?.ctrlEnterCsiU === true
+    () => context.terminalInput?.ctrlEnterCsiU === true,
+    undefined,
+    undefined,
+    context.terminalShortcutOverrides
   )
 }

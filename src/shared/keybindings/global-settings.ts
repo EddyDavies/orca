@@ -1,8 +1,14 @@
-import type { KeybindingOverrides, TerminalShortcutPolicy } from './types'
+import type {
+  KeybindingOverrides,
+  TerminalShortcutOverrides,
+  TerminalShortcutPolicy
+} from './types'
 
 export type KeybindingGlobalSettings = {
   /** Orca-first keeps app shortcuts from TUIs; terminal-first is opt-in to let shell/TUI bindings win. */
   terminalShortcutPolicy?: TerminalShortcutPolicy
+  /** Actions pinned to Orca or the terminal regardless of terminalShortcutPolicy. */
+  terminalShortcutOverrides?: TerminalShortcutOverrides
   /** Legacy shortcut overrides; new writes go to ~/.orca/keybindings.json. */
   keybindings?: KeybindingOverrides
   /** Profile-owned defaults; legacy profiles keep their shortcuts without writing the shared file. */

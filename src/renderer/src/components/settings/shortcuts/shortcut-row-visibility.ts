@@ -2,6 +2,7 @@ import { getEffectiveKeybindingsForDefinition } from '../../../../../shared/keyb
 import type {
   KeybindingActionId,
   KeybindingOverrides,
+  TerminalShortcutOverrides,
   TerminalShortcutPolicy
 } from '../../../../../shared/keybindings/types'
 import { hasOwnBindingOverride } from './keybinding-override-edits'
@@ -23,6 +24,7 @@ export function buildShortcutRowVisibility(
     keybindings: KeybindingOverrides
     conflictByAction: Map<KeybindingActionId, string[]>
     terminalShortcutPolicy: TerminalShortcutPolicy
+    terminalShortcutOverrides?: TerminalShortcutOverrides
     platform: NodeJS.Platform
     managedBrowserCreationEnabled: boolean
     mobileEmulatorCreationEnabled: boolean
@@ -65,7 +67,8 @@ export function buildShortcutRowVisibility(
             item,
             options.terminalShortcutPolicy,
             effective.length > 0,
-            t
+            t,
+            options.terminalShortcutOverrides
           )
         }
       })

@@ -3,6 +3,7 @@ import type {
   KeybindingDefinition,
   KeybindingMatchOptions,
   KeybindingOverrides,
+  TerminalShortcutOverrides,
   TerminalShortcutPolicy
 } from './types'
 import {
@@ -10,7 +11,8 @@ import {
   KEYBINDING_DEFINITIONS,
   getKeybindingPlatform,
   getLegacySearchBindings,
-  isDigitIndexActionId
+  isDigitIndexActionId,
+  isKeybindingActionId
 } from './definitions'
 import { keybindingConflictIdentities } from './matching-key'
 import {
@@ -155,6 +157,19 @@ export function normalizeTerminalShortcutPolicy(
   return policy === 'terminal-first' ? 'terminal-first' : 'orca-first'
 }
 
+export function normalizeTerminalShortcutOverrides(value: unknown): TerminalShortcutOverrides {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return {}
+  }
+  const normalized: TerminalShortcutOverrides = {}
+  for (const [actionId, owner] of Object.entries(value)) {
+    if ((owner === 'orca' || owner === 'terminal') && isKeybindingActionId(actionId)) {
+      normalized[actionId] = owner
+    }
+  }
+  return normalized
+}
+
 const TUI_CONFLICT_ACTIONS = new Set<KeybindingActionId>([
   'terminal.search',
   'terminal.clear',
@@ -222,9 +237,25 @@ export function keybindingIsActiveInContext(
   if (options.context !== 'terminal') {
     return true
   }
+  const override = options.terminalShortcutOverrides?.[definition.id]
+  if (override) {
+    return override === 'orca'
+  }
   // Why: Orca-first keeps app shortcuts inside terminals; terminal-first is the escape hatch for shells and TUIs.
   if (normalizeTerminalShortcutPolicy(options.terminalShortcutPolicy) === 'orca-first') {
     return true
   }
   return isKeybindingAllowedInTerminal(definition)
+}
+
+/** Orca-first captures surface a toast; an action the user pinned to Orca stays silent. */
+export function shouldNotifyTerminalShortcutCapture(
+  actionId: KeybindingActionId,
+  options: KeybindingMatchOptions
+): boolean {
+  return (
+    options.context === 'terminal' &&
+    options.terminalShortcutOverrides?.[actionId] === undefined &&
+    normalizeTerminalShortcutPolicy(options.terminalShortcutPolicy) === 'orca-first'
+  )
 }

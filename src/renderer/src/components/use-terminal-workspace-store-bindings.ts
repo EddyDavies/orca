@@ -31,6 +31,9 @@ export function useTerminalWorkspaceStoreBindings(controller: TerminalWorkspaceF
   const terminalShortcutPolicy = useAppStore(
     (state) => state.settings?.terminalShortcutPolicy ?? 'orca-first'
   )
+  const terminalShortcutOverrides = useAppStore(
+    (state) => state.settings?.terminalShortcutOverrides
+  )
   const mobileEmulatorEnabled = useAppStore(
     (state) => state.settings?.mobileEmulatorEnabled !== false
   )
@@ -86,6 +89,7 @@ export function useTerminalWorkspaceStoreBindings(controller: TerminalWorkspaceF
     activeTabType,
     keybindings,
     terminalShortcutPolicy,
+    terminalShortcutOverrides,
     mobileEmulatorEnabled,
     setActiveTabType,
     setActiveFile,

@@ -76,7 +76,8 @@ export function useTerminalPaneGlobalListeners(controller: TerminalPaneCloseCont
     macOptionAsAltRef,
     paneKittyKeyboardModesRef,
     keybindings,
-    terminalShortcutPolicy: settings?.terminalShortcutPolicy ?? 'orca-first'
+    terminalShortcutPolicy: settings?.terminalShortcutPolicy ?? 'orca-first',
+    terminalShortcutOverrides: settings?.terminalShortcutOverrides
   })
   useTerminalPaneGlobalEffects({
     tabId,

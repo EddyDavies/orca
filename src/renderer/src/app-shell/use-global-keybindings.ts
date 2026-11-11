@@ -18,7 +18,11 @@ import {
 } from '../components/right-sidebar/file-explorer/content-search/file-search-include-pattern'
 import { usePluginCommands } from '@/store/plugins/catalog/plugin-contribution-catalog'
 import { useAppStore } from '../store/index'
-import { keybindingMatchesAction, type KeybindingActionId } from '../../../shared/keybindings'
+import {
+  keybindingMatchesAction,
+  shouldNotifyTerminalShortcutCapture,
+  type KeybindingActionId
+} from '../../../shared/keybindings'
 import { PLUGIN_COMMAND_ALIAS_ACTION_IDS } from '../../../shared/plugins/contributions/plugin-command-actions'
 import {
   ModifierDoubleTapDetector,
@@ -47,6 +51,7 @@ export function useGlobalKeybindings(args: {
   const actions = useAppShortcutActions()
   const keybindings = useAppStore((s) => s.keybindings)
   const terminalShortcutPolicy = useAppStore((s) => s.settings?.terminalShortcutPolicy)
+  const terminalShortcutOverrides = useAppStore((s) => s.settings?.terminalShortcutOverrides)
   const pluginCommands = usePluginCommands()
 
   const shortcutState: Omit<AppShortcutState, 'activeWorktreeId'> = {
@@ -61,6 +66,7 @@ export function useGlobalKeybindings(args: {
     pluginCommands,
     setFloatingTerminalOpen: floatingWorkspace.setOpenWithFocus,
     terminalShortcutPolicy,
+    terminalShortcutOverrides,
     workspaceChromeActive: layout.workspaceChromeActive
   }
   const shortcutStateRef = useRef(shortcutState)
@@ -102,7 +108,8 @@ export function useGlobalKeybindings(args: {
         openFloatingWorkspaceMaximized,
         pluginCommands,
         setFloatingTerminalOpen,
-        terminalShortcutPolicy
+        terminalShortcutPolicy,
+        terminalShortcutOverrides
       } = state
 
       // Other routed owners may run first; never act twice on prevented input.
@@ -120,13 +127,11 @@ export function useGlobalKeybindings(args: {
 
       // Main also intercepts browser-guest shortcuts; renderer handlers cover local focus.
 
+      const matchOptions = { context, terminalShortcutPolicy, terminalShortcutOverrides }
       const matchShortcut = (actionId: KeybindingActionId): boolean =>
-        keybindingMatchesAction(actionId, input, shortcutPlatform, keybindings, {
-          context,
-          terminalShortcutPolicy
-        })
+        keybindingMatchesAction(actionId, input, shortcutPlatform, keybindings, matchOptions)
       const notifyTerminalCapture = (actionId: KeybindingActionId): void => {
-        if (context !== 'terminal' || (terminalShortcutPolicy ?? 'orca-first') !== 'orca-first') {
+        if (!shouldNotifyTerminalShortcutCapture(actionId, matchOptions)) {
           return
         }
         showTerminalShortcutCaptureNotification({
@@ -193,7 +198,6 @@ export function useGlobalKeybindings(args: {
         return
       }
 
-      const matchOptions = { context, terminalShortcutPolicy }
       const targetYields = (actionId?: KeybindingActionId): boolean =>
         globalShortcutTargetYields(input, shortcutPlatform, keybindings, matchOptions, actionId)
       const matchAppShortcut = (actionId: KeybindingActionId): boolean =>

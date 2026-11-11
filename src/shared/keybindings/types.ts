@@ -18,9 +18,13 @@ export type KeybindingPlatform = 'darwin' | 'linux' | 'win32'
 
 export type TerminalShortcutPolicy = 'orca-first' | 'terminal-first'
 
+export type TerminalShortcutOwner = 'orca' | 'terminal'
+
 export type KeybindingMatchOptions = {
   context?: KeybindingContext
   terminalShortcutPolicy?: TerminalShortcutPolicy
+  /** Per-action owner in terminals; beats terminalShortcutPolicy. */
+  terminalShortcutOverrides?: TerminalShortcutOverrides
 }
 
 export type AgentTabActionId = `tab.newAgent.${TuiAgent}`
@@ -127,6 +131,8 @@ export type KeybindingActionId =
   | PluginKeybindingActionId
 
 export type KeybindingOverrides = Partial<Record<KeybindingActionId, string[]>>
+
+export type TerminalShortcutOverrides = Partial<Record<KeybindingActionId, TerminalShortcutOwner>>
 
 export type KeybindingFileDiagnostic = {
   severity: 'warning' | 'error'

@@ -75,7 +75,8 @@ export function useFloatingTerminalGlobalShortcutListeners({
       const matches = (actionId: KeybindingActionId): boolean =>
         keybindingMatchesAction(actionId, event, getShortcutPlatform(), state.keybindings, {
           context,
-          terminalShortcutPolicy: state.settings?.terminalShortcutPolicy
+          terminalShortcutPolicy: state.settings?.terminalShortcutPolicy,
+          terminalShortcutOverrides: state.settings?.terminalShortcutOverrides
         })
       const consume = (): void => {
         event.preventDefault()

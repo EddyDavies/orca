@@ -1,5 +1,5 @@
 import React from 'react'
-import { Ban, Plus, RotateCcw, Terminal } from 'lucide-react'
+import { Ban, Plus, RotateCcw } from 'lucide-react'
 import { isDigitIndexActionId } from '../../../../../shared/keybindings/definitions'
 import type {
   KeybindingActionId,
@@ -16,6 +16,7 @@ import { ShortcutBindingSubRow } from './ShortcutBindingSubRow'
 import { ShortcutRecorderButton } from './ShortcutRecorderButton'
 import { ShortcutRemoveButton } from './ShortcutRemoveButton'
 import type { ShortcutTerminalStatus } from './shortcut-terminal-status'
+import { ShortcutTerminalOwnerMenu } from './ShortcutTerminalOwnerMenu'
 import { useTranslate } from '@/i18n/use-translate'
 
 type ShortcutCommandBlockProps = {
@@ -137,20 +138,11 @@ export function ShortcutCommandBlock({
             </Badge>
           ) : null}
           {terminalStatus && hasBinding ? (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Badge
-                  variant="outline"
-                  className="shrink-0 gap-1 border-border/70 text-[11px] text-muted-foreground"
-                >
-                  <Terminal className="size-3" />
-                  {terminalStatus.label}
-                </Badge>
-              </TooltipTrigger>
-              <TooltipContent side="top" sideOffset={4}>
-                {terminalStatus.description}
-              </TooltipContent>
-            </Tooltip>
+            <ShortcutTerminalOwnerMenu
+              actionId={item.id}
+              title={item.title}
+              status={terminalStatus}
+            />
           ) : null}
         </div>
 

@@ -14247,6 +14247,15 @@
             "buckets": "Gemini model buckets",
             "optional": "dropped when a placeholder inside is empty"
           }
+        },
+        "ShortcutTerminalOwner": {
+          "menuLabel": "Who handles {{value0}} in terminals",
+          "heading": "In terminals",
+          "followDefault": "Follow default",
+          "alwaysOrca": "Always Orca",
+          "alwaysTerminal": "Always terminal",
+          "alwaysOrcaDescription": "Runs in Orca even while a terminal or TUI has keyboard focus.",
+          "alwaysTerminalDescription": "Goes to the terminal or TUI while it has keyboard focus."
         }
       },
       "right": {

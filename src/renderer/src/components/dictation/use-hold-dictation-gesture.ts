@@ -2,7 +2,7 @@ import { useCallback, useEffect, useEffectEvent, useRef } from 'react'
 import { getShortcutPlatform } from '@/lib/keyboard/shortcut-platform'
 import {
   keybindingMatchesAction,
-  normalizeTerminalShortcutPolicy,
+  shouldNotifyTerminalShortcutCapture,
   type KeybindingOverrides
 } from '../../../../shared/keybindings'
 import { textInputOwnsComposition } from '../../../../shared/text-input-shortcut-policy'
@@ -137,11 +137,18 @@ export function useHoldDictationGesture({
   const matchesShortcut = useEffectEvent((e: KeyboardEvent) =>
     keybindingMatchesAction('voice.dictation', e, getShortcutPlatform(), keybindings, {
       context: getKeybindingContext(e.target),
-      terminalShortcutPolicy: settings?.terminalShortcutPolicy
+      terminalShortcutPolicy: settings?.terminalShortcutPolicy,
+      terminalShortcutOverrides: settings?.terminalShortcutOverrides
     })
   )
   const notifyTerminalCapture = useEffectEvent(() => {
-    if (normalizeTerminalShortcutPolicy(settings?.terminalShortcutPolicy) === 'orca-first') {
+    if (
+      shouldNotifyTerminalShortcutCapture('voice.dictation', {
+        context: 'terminal',
+        terminalShortcutPolicy: settings?.terminalShortcutPolicy,
+        terminalShortcutOverrides: settings?.terminalShortcutOverrides
+      })
+    ) {
       showTerminalShortcutCaptureNotification({
         actionId: 'voice.dictation',
         platform: getShortcutPlatform(),

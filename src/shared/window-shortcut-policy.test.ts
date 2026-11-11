@@ -9,6 +9,27 @@ import {
 import type { KeybindingOverrides } from './keybindings'
 
 describe('resolveWindowShortcutAction', () => {
+  it('honors per-action terminal owners over the global terminal policy', () => {
+    const cmdB = { code: 'KeyB', key: 'b', meta: true, control: false, alt: false, shift: false }
+    const cmdL = { code: 'KeyL', key: 'l', meta: true, control: false, alt: false, shift: false }
+    const pinned = {
+      context: 'terminal',
+      terminalShortcutPolicy: 'terminal-first',
+      terminalShortcutOverrides: { 'sidebar.left.toggle': 'orca' }
+    } as const
+    expect(resolveWindowShortcutAction(cmdB, 'darwin', undefined, pinned)).toEqual({
+      type: 'toggleLeftSidebar'
+    })
+    expect(resolveWindowShortcutAction(cmdL, 'darwin', undefined, pinned)).toBeNull()
+    expect(
+      resolveWindowShortcutAction(cmdB, 'darwin', undefined, {
+        context: 'terminal',
+        terminalShortcutPolicy: 'orca-first',
+        terminalShortcutOverrides: { 'sidebar.left.toggle': 'terminal' }
+      })
+    ).toBeNull()
+  })
+
   it('keeps ctrl/cmd+r and unrelated readline control chords out of the allowlist', () => {
     const macCases: WindowShortcutInput[] = [
       { code: 'KeyR', key: 'r', meta: true, control: false, alt: false, shift: false },

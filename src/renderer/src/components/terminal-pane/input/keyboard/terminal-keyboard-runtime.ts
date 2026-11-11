@@ -7,6 +7,7 @@ import type { MacOptionAsAlt } from './terminal-option-shortcut-policy'
 import type {
   KeybindingOverrides,
   KeybindingPlatform,
+  TerminalShortcutOverrides,
   TerminalShortcutPolicy
 } from '../../../../../../shared/keybindings/types'
 import type { TerminalKittyKeyboardModeTracker } from '../../../../../../shared/terminal/protocol/input-modes/terminal-kitty-keyboard-mode-tracker'
@@ -54,6 +55,7 @@ type RuntimeOptions = {
   paneKittyKeyboardModesRef?: React.RefObject<Map<number, TerminalKittyKeyboardModeTracker>>
   keybindings?: KeybindingOverrides
   terminalShortcutPolicy: TerminalShortcutPolicy
+  terminalShortcutOverrides?: TerminalShortcutOverrides
 }
 
 export function createTerminalKeyboardRuntime(options: RuntimeOptions) {
@@ -72,7 +74,8 @@ export function createTerminalKeyboardRuntime(options: RuntimeOptions) {
     macOptionAsAltRef,
     paneKittyKeyboardModesRef,
     keybindings,
-    terminalShortcutPolicy
+    terminalShortcutPolicy,
+    terminalShortcutOverrides
   } = options
   const optionKeyLocations = createOptionKeyLocationTracker()
   const optionKittyReleases = createTerminalOptionKittyReleaseTracker()
@@ -234,7 +237,8 @@ export function createTerminalKeyboardRuntime(options: RuntimeOptions) {
       terminalShortcutPolicy,
       hasActivePaneCtrlEnterCsiUAuthority,
       getModifyOtherKeysActivePane,
-      isActivePaneNonAgentFullScreen
+      isActivePaneNonAgentFullScreen,
+      terminalShortcutOverrides
     )
   const createCapturedInputSender = (pane: { id: number; leafId: string }, data: string) => {
     const capturedTransport = paneTransportsRef.current.get(pane.id)

@@ -1,6 +1,9 @@
 import { toast } from 'sonner'
 import { dispatchWorkspaceTabCommand } from '@/lib/workspace/tabs/workspace-tab-commands'
-import { keybindingMatchesAction } from '../../../shared/keybindings'
+import {
+  keybindingMatchesAction,
+  shouldNotifyTerminalShortcutCapture
+} from '../../../shared/keybindings'
 import type { KeybindingActionId } from '../../../shared/keybindings'
 import { matchesRecentTabSwitcherChord } from '../../../shared/window-shortcut-policy'
 import { useAppStore } from '../store/index'
@@ -47,7 +50,8 @@ export function handleTerminalWorkspaceKeyDown(
     handleNewTab,
     keybindings,
     mobileEmulatorEnabled,
-    terminalShortcutPolicy
+    terminalShortcutPolicy,
+    terminalShortcutOverrides
   } = controller
   if (!activeWorktreeId) {
     return
@@ -55,13 +59,11 @@ export function handleTerminalWorkspaceKeyDown(
   const context = getKeybindingContext(event.target)
   const floatingWorkspaceFocused =
     isEventTargetInsideFloatingWorkspacePanel(event.target) || isFloatingWorkspacePanelFocused()
+  const matchOptions = { context, terminalShortcutPolicy, terminalShortcutOverrides }
   const matchShortcut = (actionId: KeybindingActionId): boolean =>
-    keybindingMatchesAction(actionId, event, shortcutPlatform, keybindings, {
-      context,
-      terminalShortcutPolicy
-    })
+    keybindingMatchesAction(actionId, event, shortcutPlatform, keybindings, matchOptions)
   const notifyTerminalCapture = (actionId: KeybindingActionId): void => {
-    if (context !== 'terminal' || terminalShortcutPolicy !== 'orca-first') {
+    if (!shouldNotifyTerminalShortcutCapture(actionId, matchOptions)) {
       return
     }
     showTerminalShortcutCaptureNotification({
@@ -217,12 +219,7 @@ export function handleTerminalWorkspaceKeyDown(
     handleCloseAllFiles()
     return
   }
-  if (
-    matchesRecentTabSwitcherChord(event, shortcutPlatform, keybindings, {
-      context,
-      terminalShortcutPolicy
-    })
-  ) {
+  if (matchesRecentTabSwitcherChord(event, shortcutPlatform, keybindings, matchOptions)) {
     return
   }
   // Claim held repeats without switching again, or the newly active terminal receives the shortcut’s byte fallback.

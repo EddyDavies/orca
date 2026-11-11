@@ -103,7 +103,8 @@ export function openStandaloneTerminal(args: StandaloneTerminalArgs): Standalone
       keybindings: useAppStore.getState().keybindings,
       terminalInput: args.getTerminalInput(),
       getKittyKeyboardFlags: () => kittyKeyboardModes.flags,
-      terminalShortcutPolicy: args.getSettings()?.terminalShortcutPolicy
+      terminalShortcutPolicy: args.getSettings()?.terminalShortcutPolicy,
+      terminalShortcutOverrides: args.getSettings()?.terminalShortcutOverrides
     })
   })
   const disposeAppMenuClipboard = installPreviewTerminalAppMenuClipboard({

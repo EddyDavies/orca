@@ -21,7 +21,10 @@ import { normalizeDesktopTerminalScrollbackRows } from '../../../shared/terminal
 import { normalizeTerminalMinimumContrastRatio } from '../../../shared/terminal-themes/terminal-minimum-contrast-settings'
 import { normalizeTaskProviderSettings } from '../../../shared/work-items/task-providers'
 import { normalizeOpenInApplications } from '../../../shared/open-in-applications'
-import { normalizeTerminalShortcutPolicy } from '../../../shared/keybindings'
+import {
+  normalizeTerminalShortcutOverrides,
+  normalizeTerminalShortcutPolicy
+} from '../../../shared/keybindings'
 import { normalizeSourceControlGroupOrder } from '../../../shared/source-control/listing/source-control-group-order'
 import { normalizeAppIconId } from '../../../shared/app-icon'
 import { normalizeUiLanguage } from '../../../shared/ui-language'
@@ -183,6 +186,11 @@ export function updateSettings(
   if ('terminalShortcutPolicy' in updates) {
     sanitizedUpdates.terminalShortcutPolicy = normalizeTerminalShortcutPolicy(
       updates.terminalShortcutPolicy
+    )
+  }
+  if ('terminalShortcutOverrides' in updates) {
+    sanitizedUpdates.terminalShortcutOverrides = normalizeTerminalShortcutOverrides(
+      updates.terminalShortcutOverrides
     )
   }
   if ('sourceControlGroupOrder' in updates) {

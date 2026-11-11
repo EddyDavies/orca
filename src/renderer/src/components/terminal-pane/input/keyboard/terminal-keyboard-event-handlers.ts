@@ -77,7 +77,6 @@ export function createTerminalKeyboardEventHandlers(context: EventContext) {
     searchStateRef,
     paneKittyKeyboardModesRef,
     keybindings,
-    terminalShortcutPolicy,
     resolveShortcutEvent,
     createCapturedInputSender,
     reconcileHeldImeEnterModifiers,
@@ -148,7 +147,7 @@ export function createTerminalKeyboardEventHandlers(context: EventContext) {
       return
     }
 
-    if (matchFileSearchShortcut(e, shortcutPlatform, keybindings, terminalShortcutPolicy)) {
+    if (matchFileSearchShortcut(e, shortcutPlatform, keybindings, context)) {
       const pane = keyboardPane
       const selectedText = normalizeSelectedTextForFileSearch(pane?.terminal.getSelection())
       if (selectedText) {

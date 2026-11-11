@@ -64,6 +64,7 @@ export function ShortcutsPane(): React.JSX.Element {
   const terminalShortcutPolicy = useAppStore(
     (state) => state.settings?.terminalShortcutPolicy ?? 'orca-first'
   )
+  const terminalShortcutOverrides = useAppStore((s) => s.settings?.terminalShortcutOverrides)
   const updateSettings = useAppStore((state) => state.updateSettings)
   const keybindings = useAppStore((state) => state.keybindings)
   const keybindingSnapshot = useAppStore((state) => state.keybindingSnapshot)
@@ -147,6 +148,7 @@ export function ShortcutsPane(): React.JSX.Element {
           keybindings,
           conflictByAction,
           terminalShortcutPolicy,
+          terminalShortcutOverrides,
           platform,
           managedBrowserCreationEnabled,
           mobileEmulatorCreationEnabled,
@@ -168,6 +170,7 @@ export function ShortcutsPane(): React.JSX.Element {
       shortcutFilter,
       shortcutQuery,
       t,
+      terminalShortcutOverrides,
       terminalShortcutPolicy
     ]
   )

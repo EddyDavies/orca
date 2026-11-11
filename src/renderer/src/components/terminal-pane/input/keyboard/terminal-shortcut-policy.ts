@@ -5,6 +5,7 @@ import type {
   KeybindingActionId,
   KeybindingMatchOptions,
   KeybindingOverrides,
+  TerminalShortcutOverrides,
   TerminalShortcutPolicy
 } from '../../../../../../shared/keybindings/types'
 import {
@@ -94,10 +95,15 @@ export function resolveTerminalShortcutAction(
   // Why: pi arms modifyOtherKeys when its kitty query goes unanswered; see encodeModifyOtherKeysEnter.
   getModifyOtherKeysActivePane?: () => number,
   // Why: vim/nano treat ESC d as Escape + d, so a non-agent full-screen app keeps xterm's CSI 3;3~.
-  isActivePaneNonAgentFullScreen?: () => boolean
+  isActivePaneNonAgentFullScreen?: () => boolean,
+  terminalShortcutOverrides?: TerminalShortcutOverrides
 ): TerminalShortcutAction | null {
   const platform: NodeJS.Platform = isMac ? 'darwin' : isWindows ? 'win32' : 'linux'
-  const matchOptions: KeybindingMatchOptions = { context: 'terminal', terminalShortcutPolicy }
+  const matchOptions: KeybindingMatchOptions = {
+    context: 'terminal',
+    terminalShortcutPolicy,
+    terminalShortcutOverrides
+  }
   const matches = (action: KeybindingActionId): boolean =>
     keybindingMatchesAction(action, event, platform, keybindings, matchOptions)
 

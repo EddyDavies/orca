@@ -22,10 +22,11 @@ import { isGitRepoKind } from '../../../shared/repo-kind'
 import { openPluginsSettings } from '@/components/settings/navigation/open-plugins-settings'
 import { resolveActiveTabRenameTarget } from './active-tab-rename-target'
 import { createPluginsSettingsShortcutHandler } from './plugin-settings-shortcut-handler'
-import type {
-  KeybindingActionId,
-  KeybindingContext,
-  PhysicalModifierToken
+import {
+  shouldNotifyTerminalShortcutCapture,
+  type KeybindingActionId,
+  type KeybindingContext,
+  type PhysicalModifierToken
 } from '../../../shared/keybindings'
 import { shortcutPlatform } from './app-window-chrome'
 export { useAppShortcutActions } from './use-app-shortcut-actions'
@@ -64,6 +65,7 @@ export type AppShortcutState = {
   pluginCommands: ReturnType<typeof usePluginCommands>
   setFloatingTerminalOpen: (open: boolean) => void
   terminalShortcutPolicy: NonNullable<AppStoreState['settings']>['terminalShortcutPolicy']
+  terminalShortcutOverrides: NonNullable<AppStoreState['settings']>['terminalShortcutOverrides']
   workspaceChromeActive: boolean
 }
 
@@ -90,6 +92,7 @@ export function createAppCommandHandlers(
     keybindings,
     openFloatingWorkspaceMaximized,
     terminalShortcutPolicy,
+    terminalShortcutOverrides,
     workspaceChromeActive
   } = state
   const floatingWorkspaceFocused = isFloatingWorkspacePanelFocused()
@@ -98,8 +101,11 @@ export function createAppCommandHandlers(
     input?.preventDefault()
     if (
       input &&
-      keybindingContext === 'terminal' &&
-      (terminalShortcutPolicy ?? 'orca-first') === 'orca-first'
+      shouldNotifyTerminalShortcutCapture(actionId, {
+        context: keybindingContext,
+        terminalShortcutPolicy,
+        terminalShortcutOverrides
+      })
     ) {
       showTerminalShortcutCaptureNotification({
         actionId,
