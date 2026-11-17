@@ -116,7 +116,8 @@ export function CaffeinateStatusSegment({
           </DropdownMenuTrigger>
         </TooltipTrigger>
         <TooltipContent side="top" sideOffset={6}>
-          {ariaLabel}. {getAgentAwakeLidNote(undefined, t)}
+          {ariaLabel}.{' '}
+          {getAgentAwakeLidNote(undefined, t, settings?.keepAwakeWithLidClosed === true)}
         </TooltipContent>
       </Tooltip>
       <DropdownMenuContent

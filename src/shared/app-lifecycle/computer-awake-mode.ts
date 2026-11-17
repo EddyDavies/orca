@@ -34,3 +34,6 @@ export function computerAwakeSettingsForMode(mode: ComputerAwakeMode): {
     keepComputerAwakeWhileAgentsRun: mode !== 'off'
   }
 }
+
+/** On battery at or below this charge, the macOS lid-closed hold releases so the Mac can sleep. */
+export const LID_CLOSED_AWAKE_BATTERY_CUTOFF_PERCENT = 20

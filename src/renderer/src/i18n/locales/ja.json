@@ -11345,6 +11345,10 @@
           }
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "蓋を閉じても実行を続ける",
+          "lidClosedDescription": "[オン] または Agent モードがこの Mac をスリープさせないようにしている間は、蓋を閉じてもスリープしなくなります。ディスプレイは引き続きスリープし、ロックされます。バッテリー駆動時は、残量が {{percent}}% になると停止します。蓋を閉じた Mac は熱くなりやすいため、バッグに入れたままにしないでください。",
+          "modeDescriptionMacLidClosed": "[オン]、[Agent]、または [オフ] を選択します。Agent モードは、蓋を閉じた状態でも Agent の作業中のスリープを防止します。",
+          "lidNoteMacLidClosed": "バッテリー残量が {{percent}}% に下がるまで、蓋を閉じてもスリープしません。",
           "modeTitle": "コンピュータをスリープさせない",
           "modeDescriptionWindows": "[オン]、[Agent]、または [オフ] を選択します。Agent モードは、Agent が動作している間は起動したままになります。蓋を閉じる動作は、このデバイスの電源設定に従います。",
           "modeDescriptionMac": "[オン]、[Agent]、または [オフ] を選択します。Agent モードは Agent の作業中のアイドルスリープを防止するため、蓋を開けたまま長時間の実行を完了できます。蓋を閉じると、この Mac はスリープします。",

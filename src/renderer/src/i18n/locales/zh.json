@@ -11362,6 +11362,10 @@
           }
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "合盖后继续运行",
+          "lidClosedDescription": "当“打开”或“智能体”模式让此 Mac 保持唤醒时，合上盖子不会再使其进入睡眠状态。显示屏仍会休眠并锁定。使用电池供电时，电量降至 {{percent}}% 后将停止。合盖的 Mac 发热更多，请勿将其放在包里。",
+          "modeDescriptionMacLidClosed": "选择“打开”、“智能体”或“关闭”。智能体模式会在智能体工作时防止休眠，合盖时也是如此。",
+          "lidNoteMacLidClosed": "合盖时保持唤醒，直到电池电量降至 {{percent}}%。",
           "modeTitle": "防止电脑休眠",
           "modeDescriptionWindows": "选择\"打开\"、\"代理\"或\"关闭\"，代理工作时代理模式保持唤醒状态，盖子关闭行为遵循该设备的电源设置",
           "modeDescriptionMac": "选择\"打开\"、\"代理\"或\"关闭\"，代理模式会在代理工作时防止空闲休眠，因此开盖即可完成长时间任务，合上盖子仍会使此 Mac 进入睡眠状态",

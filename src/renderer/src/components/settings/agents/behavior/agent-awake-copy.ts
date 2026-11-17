@@ -1,6 +1,9 @@
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
-import type { ComputerAwakeMode } from '../../../../../../shared/app-lifecycle/computer-awake-mode'
+import {
+  LID_CLOSED_AWAKE_BATTERY_CUTOFF_PERCENT,
+  type ComputerAwakeMode
+} from '../../../../../../shared/app-lifecycle/computer-awake-mode'
 import { searchKeywords } from '../../search/settings-search-keywords'
 
 const AGENT_AWAKE_TITLE_KEY = 'auto.components.settings.agent-awake-copy.modeTitle'
@@ -25,9 +28,31 @@ export function getAgentAwakeModeLabel(mode: ComputerAwakeMode, t: Translate = t
   return t('auto.components.settings.AgentAwakeSetting.off', 'Off')
 }
 
+export function isAgentAwakeMacHost(
+  userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent
+): boolean {
+  return userAgent.includes('Mac')
+}
+
+export function getAgentAwakeLidClosedTitle(t: Translate = translate): string {
+  return t(
+    'auto.components.settings.agent-awake-copy.lidClosedTitle',
+    'Keep running with lid closed'
+  )
+}
+
+export function getAgentAwakeLidClosedDescription(t: Translate = translate): string {
+  return t(
+    'auto.components.settings.agent-awake-copy.lidClosedDescription',
+    'While On or Agent mode is keeping this Mac awake, closing the lid no longer puts it to sleep. The display still sleeps and locks. On battery, this stops at {{percent}}% charge. A closed Mac runs warmer, so keep it out of bags.',
+    { percent: LID_CLOSED_AWAKE_BATTERY_CUTOFF_PERCENT }
+  )
+}
+
 export function getAgentAwakeDescription(
   userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent,
-  t: Translate = translate
+  t: Translate = translate,
+  lidClosedAwake = false
 ): string {
   if (userAgent.includes('Windows')) {
     return t(
@@ -36,7 +61,13 @@ export function getAgentAwakeDescription(
     )
   }
   // macOS caffeinate can't hold a closed lid awake; Linux blocks logind's lid switch.
-  if (userAgent.includes('Mac')) {
+  if (isAgentAwakeMacHost(userAgent)) {
+    if (lidClosedAwake) {
+      return t(
+        'auto.components.settings.agent-awake-copy.modeDescriptionMacLidClosed',
+        'Choose On, Agent, or Off. Agent mode prevents sleep while agents work, including with the lid closed.'
+      )
+    }
     return t(
       AGENT_AWAKE_DESCRIPTION_MAC_KEY,
       'Choose On, Agent, or Off. Agent mode prevents idle sleep while agents work, so long runs finish with the lid open. Closing the lid still puts this Mac to sleep.'
@@ -51,7 +82,8 @@ export function getAgentAwakeDescription(
 
 export function getAgentAwakeLidNote(
   userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent,
-  t: Translate = translate
+  t: Translate = translate,
+  lidClosedAwake = false
 ): string {
   if (userAgent.includes('Windows')) {
     return t(
@@ -59,7 +91,14 @@ export function getAgentAwakeLidNote(
       "Lid-close behavior follows this device's power settings."
     )
   }
-  if (userAgent.includes('Mac')) {
+  if (isAgentAwakeMacHost(userAgent)) {
+    if (lidClosedAwake) {
+      return t(
+        'auto.components.settings.agent-awake-copy.lidNoteMacLidClosed',
+        'Stays awake with the lid closed until the battery drops to {{percent}}%.',
+        { percent: LID_CLOSED_AWAKE_BATTERY_CUTOFF_PERCENT }
+      )
+    }
     return t(
       'auto.components.settings.agent-awake-copy.lidNoteMac',
       'Prevents idle sleep with the lid open; closing the lid still puts this Mac to sleep.'

@@ -2,12 +2,18 @@ import type { GlobalSettings } from '../../../../../../shared/settings/global-se
 import { Label } from '../../../ui/label'
 import {
   getAgentAwakeDescription,
+  getAgentAwakeLidClosedDescription,
+  getAgentAwakeLidClosedTitle,
   getAgentAwakeModeLabel,
   getAgentAwakeSearchKeywords,
-  getAgentAwakeTitle
+  getAgentAwakeTitle,
+  isAgentAwakeMacHost
 } from './agent-awake-copy'
 import { SearchableSetting } from '../../section-layout/SearchableSetting'
-import { SettingsSegmentedControl } from '../../form-controls/SettingsFormControls'
+import {
+  SettingsSegmentedControl,
+  SettingsSwitchRow
+} from '../../form-controls/SettingsFormControls'
 import {
   computerAwakeSettingsForMode,
   normalizeComputerAwakeMode,
@@ -26,7 +32,10 @@ export function AgentAwakeSetting({
 }: AgentAwakeSettingProps): React.JSX.Element {
   const t = useTranslate()
   const title = getAgentAwakeTitle(t)
-  const description = getAgentAwakeDescription(undefined, t)
+  const lidClosedAwake = settings.keepAwakeWithLidClosed === true
+  const description = getAgentAwakeDescription(undefined, t, lidClosedAwake)
+  const lidClosedTitle = getAgentAwakeLidClosedTitle(t)
+  const lidClosedDescription = getAgentAwakeLidClosedDescription(t)
   const mode = normalizeComputerAwakeMode(
     settings.computerAwakeMode,
     settings.keepComputerAwakeWhileAgentsRun
@@ -36,37 +45,53 @@ export function AgentAwakeSetting({
   }
 
   return (
-    <SearchableSetting
-      title={title}
-      description={description}
-      keywords={getAgentAwakeSearchKeywords(undefined, t)}
-    >
-      <div data-settings-row="" className="flex items-start justify-between gap-4 py-3">
-        <div className="min-w-0 flex-1 space-y-0.5">
-          <Label>{title}</Label>
-          <p className="text-xs text-muted-foreground">{description}</p>
+    <>
+      <SearchableSetting
+        title={title}
+        description={description}
+        keywords={getAgentAwakeSearchKeywords(undefined, t)}
+      >
+        <div data-settings-row="" className="flex items-start justify-between gap-4 py-3">
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <Label>{title}</Label>
+            <p className="text-xs text-muted-foreground">{description}</p>
+          </div>
+          <SettingsSegmentedControl
+            value={mode}
+            onChange={setMode}
+            ariaLabel={title}
+            size="sm"
+            options={[
+              {
+                value: 'on',
+                label: getAgentAwakeModeLabel('on', t)
+              },
+              {
+                value: 'auto',
+                label: getAgentAwakeModeLabel('auto', t)
+              },
+              {
+                value: 'off',
+                label: getAgentAwakeModeLabel('off', t)
+              }
+            ]}
+          />
         </div>
-        <SettingsSegmentedControl
-          value={mode}
-          onChange={setMode}
-          ariaLabel={title}
-          size="sm"
-          options={[
-            {
-              value: 'on',
-              label: getAgentAwakeModeLabel('on', t)
-            },
-            {
-              value: 'auto',
-              label: getAgentAwakeModeLabel('auto', t)
-            },
-            {
-              value: 'off',
-              label: getAgentAwakeModeLabel('off', t)
-            }
-          ]}
-        />
-      </div>
-    </SearchableSetting>
+      </SearchableSetting>
+      {isAgentAwakeMacHost() ? (
+        <SearchableSetting
+          title={lidClosedTitle}
+          description={lidClosedDescription}
+          keywords={getAgentAwakeSearchKeywords(undefined, t)}
+        >
+          <SettingsSwitchRow
+            label={lidClosedTitle}
+            description={lidClosedDescription}
+            checked={lidClosedAwake}
+            onChange={() => updateSettings({ keepAwakeWithLidClosed: !lidClosedAwake })}
+          />
+        </SearchableSetting>
+      ) : null}
+    </>
   )
 }

@@ -11473,6 +11473,10 @@
           "6f7a8b9cad": "Proje başına bir konum için göreli bir yol (ör. .orca/worktrees) veya paylaşılan tek bir klasör için mutlak bir yol kullanın."
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "Kapak kapalıyken çalışmaya devam et",
+          "lidClosedDescription": "Açık veya Ajan modu bu Mac'i uyanık tutarken kapağı kapatmak artık onu uyku moduna geçirmez. Ekran yine uykuya geçer ve kilitlenir. Pille çalışırken bu, şarj %{{percent}} olduğunda durur. Kapalı bir Mac daha çok ısınır, bu yüzden onu çantada tutmayın.",
+          "modeDescriptionMacLidClosed": "Açık, Ajan veya Kapalı seçeneklerinden birini seçin. Ajan modu, ajanlar çalışırken kapak kapalıyken bile uykuya geçişi önler.",
+          "lidNoteMacLidClosed": "Pil %{{percent}} seviyesine düşene kadar kapak kapalıyken uyanık kalır.",
           "modeTitle": "Bilgisayarı uyanık tut",
           "modeDescriptionWindows": "Açık, Ajan veya Kapalı seçin. Ajan modu, ajanlar çalışırken uyanık kalır; kapak kapatma davranışı bu cihazın güç ayarlarını izler.",
           "modeDescriptionMac": "Açık, Ajan veya Kapalı seçeneklerinden birini seçin. Ajan modu, ajanlar çalışırken boşta uykuya geçişi önler; böylece kapak açıkken uzun işlemler tamamlanır. Kapak kapatıldığında bu Mac yine uykuya geçer.",

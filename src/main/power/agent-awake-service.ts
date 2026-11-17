@@ -1,10 +1,12 @@
-import { powerMonitor, powerSaveBlocker } from 'electron'
+import { app, powerMonitor, powerSaveBlocker } from 'electron'
+import { join } from 'node:path'
 import {
   normalizeComputerAwakeMode,
   type ComputerAwakeMode,
   type ComputerAwakeStatus
 } from '../../shared/app-lifecycle/computer-awake-mode'
 import { LinuxLidSleepAssertion } from './linux-lid-sleep-assertion'
+import { MacosLidSleepAssertion } from './macos-lid-sleep-assertion'
 import { MacosSystemSleepAssertion } from './macos-system-sleep-assertion'
 import { AgentAwakeStatusLease, type AgentAwakeStatus } from './agent-awake-status-lease'
 
@@ -32,6 +34,7 @@ type AgentAwakeServiceOptions = {
   linuxAssertion?: PlatformAwakeAssertion
   logger?: Logger
   macosAssertion?: PlatformAwakeAssertion
+  macosLidAssertion?: PlatformAwakeAssertion
   now?: () => number
   platform?: NodeJS.Platform
   powerMonitor?: PowerMonitorEventSource | null
@@ -39,6 +42,7 @@ type AgentAwakeServiceOptions = {
 
 export class AgentAwakeService {
   private mode: ComputerAwakeMode = 'off'
+  private lidClosedAwakeEnabled = false
   private blockerId: number | null = null
   private readonly statusListeners = new Set<(status: ComputerAwakeStatus) => void>()
   private lastPublishedStatus: ComputerAwakeStatus | null = null
@@ -46,6 +50,7 @@ export class AgentAwakeService {
   private readonly linuxAssertion: PlatformAwakeAssertion
   private readonly logger: Logger
   private readonly macosAssertion: PlatformAwakeAssertion
+  private readonly macosLidAssertion: PlatformAwakeAssertion
   private readonly platform: NodeJS.Platform
   private readonly now: () => number
   private readonly statusLease: AgentAwakeStatusLease
@@ -71,6 +76,14 @@ export class AgentAwakeService {
         now: this.now,
         onUnexpectedFailure: (reason) => this.refresh(reason)
       })
+    this.macosLidAssertion =
+      options.macosLidAssertion ??
+      new MacosLidSleepAssertion({
+        logger: this.logger,
+        markerPath: join(app.getPath('userData'), 'lid-closed-awake-hold'),
+        now: this.now,
+        onUnexpectedFailure: (reason) => this.refresh(reason)
+      })
     this.platform = options.platform ?? process.platform
     const resumeSource = options.powerMonitor === undefined ? powerMonitor : options.powerMonitor
     if (resumeSource) {
@@ -92,6 +105,15 @@ export class AgentAwakeService {
       return
     }
     this.mode = normalized
+    this.refresh('settings-change')
+  }
+
+  /** macOS opt-in: also hold lid-close sleep off whenever the awake mode is active. */
+  setLidClosedAwakeEnabled(enabled: boolean): void {
+    if (this.lidClosedAwakeEnabled === enabled) {
+      return
+    }
+    this.lidClosedAwakeEnabled = enabled
     this.refresh('settings-change')
   }
 
@@ -141,6 +163,7 @@ export class AgentAwakeService {
     this.unsubscribeResume?.()
     this.stopBlocker('dispose')
     this.macosAssertion.dispose()
+    this.macosLidAssertion.dispose()
     this.linuxAssertion.dispose()
   }
 
@@ -159,9 +182,11 @@ export class AgentAwakeService {
         this.stopBlocker('macos-assertion-active', runningStatusCount)
       }
       this.startLinuxAssertion(reason)
+      this.syncMacosLidAssertion(reason, this.lidClosedAwakeEnabled)
     } else {
       this.stopBlocker(reason, runningStatusCount)
       this.stopMacosAssertion(reason)
+      this.syncMacosLidAssertion(reason, false)
       this.stopLinuxAssertion(reason)
     }
     this.publishStatus(shouldBlock)
@@ -225,6 +250,18 @@ export class AgentAwakeService {
       this.logger.warn('[agent-awake] failed to start Linux lid sleep assertion', {
         reason,
         mode: this.mode,
+        error: err
+      })
+    }
+  }
+
+  private syncMacosLidAssertion(reason: string, hold: boolean): void {
+    try {
+      this.macosLidAssertion[hold ? 'start' : 'stop'](reason)
+    } catch (err) {
+      this.logger.warn('[agent-awake] failed to update macOS lid sleep assertion', {
+        reason,
+        hold,
         error: err
       })
     }

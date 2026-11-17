@@ -573,6 +573,11 @@ module.exports = {
         'orca-provider-exec',
         context.packager
       )
+      await signMacStandaloneHelper(
+        join(resourcesDir, '..', 'MacOS', 'orca-lid-awake'),
+        'orca-lid-awake',
+        context.packager
+      )
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
     }
   },
@@ -701,6 +706,10 @@ module.exports = {
       {
         from: 'native/provider-exec/.build/darwin-${arch}/orca-provider-exec',
         to: 'MacOS/orca-provider-exec'
+      },
+      {
+        from: 'native/lid-awake-macos/.build/release/orca-lid-awake',
+        to: 'MacOS/orca-lid-awake'
       }
     ],
     target: [

@@ -415,6 +415,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   keepComputerAwakeWhileAgentsRun: boolean
   /** Optional for mixed-version compatibility; the legacy boolean maps true to Auto. */
   computerAwakeMode?: ComputerAwakeMode
+  /** macOS opt-in: while the awake mode is active, closing the lid does not sleep the Mac. */
+  keepAwakeWithLidClosed?: boolean
   /** macOS Option: auto uses keyboard layout (US → Meta, others compose); false composes; true sends Meta on both keys; left/right select one.
    * See docs/terminal-option-key-layout-aware-default.md. */
   terminalMacOptionAsAlt: 'auto' | 'true' | 'false' | 'left' | 'right'

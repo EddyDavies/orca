@@ -11359,6 +11359,10 @@
           "6f7a8b9cad": "Einen relativen Pfad (z. B. .orca/worktrees) für einen projektspezifischen Speicherort oder einen absoluten Pfad für einen gemeinsamen Ordner verwenden."
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "Bei geschlossenem Deckel weiterlaufen",
+          "lidClosedDescription": "Solange der Modus „Ein“ oder „Agent“ diesen Mac wach hält, versetzt das Zuklappen ihn nicht mehr in den Ruhezustand. Das Display wird weiterhin ausgeschaltet und gesperrt. Im Akkubetrieb endet dies bei {{percent}} % Ladung. Ein zugeklappter Mac wird wärmer, bewahre ihn daher nicht in einer Tasche auf.",
+          "modeDescriptionMacLidClosed": "„Ein“, „Agent“ oder „Aus“ auswählen. Der Modus „Agent“ verhindert den Ruhezustand, während Agenten arbeiten, auch bei geschlossenem Deckel.",
+          "lidNoteMacLidClosed": "Bleibt bei geschlossenem Deckel wach, bis der Akku auf {{percent}} % fällt.",
           "modeTitle": "Computer wach halten",
           "modeDescriptionWindows": "„Ein“, „Agent“ oder „Aus“ auswählen. Im Modus „Agent“ bleibt der Computer wach, während Agenten arbeiten; das Verhalten beim Zuklappen richtet sich nach den Energieeinstellungen dieses Geräts.",
           "modeDescriptionMac": "„Ein“, „Agent“ oder „Aus“ auswählen. Der Modus „Agent“ verhindert den Ruhezustand bei Inaktivität, während Agenten arbeiten, damit lange Vorgänge bei geöffnetem Deckel abgeschlossen werden. Beim Zuklappen wechselt dieser Mac weiterhin in den Ruhezustand.",

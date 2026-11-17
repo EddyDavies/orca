@@ -34,7 +34,7 @@ export function KeepAwakeCard(props: {
             </span>
           </div>
           <p className="text-[13px] leading-snug text-muted-foreground">
-            {getAgentAwakeDescription(undefined, t)}
+            {getAgentAwakeDescription(undefined, t, settings.keepAwakeWithLidClosed === true)}
           </p>
         </div>
         <Switch
