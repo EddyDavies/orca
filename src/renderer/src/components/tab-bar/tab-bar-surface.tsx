@@ -21,6 +21,8 @@ import type { useTabStripDragScrollHandlers } from './tab-strip-drag-scroll'
 import type { TabBarProps } from './tab-bar-props'
 import type { TabBarRuntimeModel } from './use-tab-bar-runtime-model'
 import type { TabBarCreateMenuController } from './use-tab-bar-create-menu-controller'
+import type { NewTabButtonClickAction } from './use-new-tab-button-click-action'
+import { newTabButtonLabel } from './new-tab-button-label'
 import type { TabBarItemProjection } from './use-tab-bar-item-projection'
 import type { TabBarItemActions } from './use-tab-bar-item-actions'
 import { renderTabBarItems } from './tab-bar-item-surface'
@@ -36,6 +38,7 @@ export function renderTabBarSurface(
     props,
     runtime,
     createMenu,
+    newTabButton,
     itemProjection,
     tabStripNavigation,
     tabStripDragScroll,
@@ -46,6 +49,7 @@ export function renderTabBarSurface(
     props: TabBarProps
     runtime: TabBarRuntimeModel
     createMenu: TabBarCreateMenuController
+    newTabButton: NewTabButtonClickAction
     itemProjection: TabBarItemProjection
     tabStripNavigation: ReturnType<typeof useTabStripOverflowNavigation>
     tabStripDragScroll: ReturnType<typeof useTabStripDragScrollHandlers>
@@ -101,6 +105,7 @@ export function renderTabBarSurface(
   } = tabStripNavigation
   const singleTab = orderedItems.length + clientHostedBrowserRows.length === 1
   const includeTopTabBorder = tabStripChrome !== 'floating-panel'
+  const newTabLabel = newTabButtonLabel(newTabButton.action, t)
   const renderedItems = renderTabBarItems({
     items: orderedItems,
     props,
@@ -214,15 +219,15 @@ export function renderTabBarSurface(
         // Why: modal would disable body pointer events, making the Mobile Emulator "Hide" re-enable toast unclickable.
         modal={false}
       >
-        <DropdownMenuTrigger asChild>
+        <DropdownMenuTrigger asChild {...newTabButton.triggerProps}>
           {/* Why: below 86px (40 tab floor + 36 "+" + 8 action padding + 2 sub-pixel slack) "+" would only clip; hide it whole so Tab never lands on it. Empty groups keep it. */}
           <button
             className={`ml-2 my-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent/50 hover:text-foreground ${
               hasTabs ? '@max-[86px]/tab-strip:hidden' : ''
             }`}
             style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}
-            title={t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')}
-            aria-label={t('auto.components.tab.bar.TabBar.b1a132357f', 'New tab')}
+            title={newTabLabel}
+            aria-label={newTabLabel}
             data-contextual-tour-target="tab-create-menu"
           >
             <Plus className="w-3.5 h-3.5" />

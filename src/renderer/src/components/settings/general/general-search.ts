@@ -134,6 +134,21 @@ export const getGeneralNavigationSearchEntries = createLocalizedCatalog(() => [
       ...translateSearchKeyword('auto.components.settings.general.search.italic', 'italic'),
       ...translateSearchKeyword('auto.components.settings.general.search.browsing', 'browsing')
     ]
+  },
+  {
+    title: translate('settings.general.newTabButton.title', 'New tab button'),
+    description: translate(
+      'settings.general.newTabButton.description',
+      'What clicking + in the tab bar does. Shift-click or right-click always opens the menu.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('settings.general.search.keywords.tabs', 'tabs'),
+      ...translateSearchKeyword('auto.components.settings.general.search.2a254b725e', 'tab'),
+      ...translateSearchKeyword('auto.components.settings.general.search.88d3df9ce9', 'terminal'),
+      ...translateSearchKeyword('auto.components.settings.general.search.agent', 'agent'),
+      ...translateSearchKeyword('auto.components.settings.appearance.search.6cf5f54ce1', 'button'),
+      '+'
+    ]
   }
 ])
 

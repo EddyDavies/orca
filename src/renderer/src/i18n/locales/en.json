@@ -1375,6 +1375,12 @@
       "about": {
         "title": "About",
         "version": "Orca {{version}}"
+      },
+      "newTabButton": {
+        "title": "New tab button",
+        "description": "What clicking + in the tab bar does. Shift-click or right-click always opens the menu.",
+        "menu": "Open the menu",
+        "terminal": "New terminal"
       }
     },
     "openInApp": {
@@ -22972,6 +22978,12 @@
       "DictationIndicator": {
         "cleaningUp": "Cleaning up…",
         "skipCleanup": "Skip cleanup and insert as heard"
+      }
+    },
+    "tabBar": {
+      "newTabButton": {
+        "terminalHint": "New terminal (Shift-click or right-click for more)",
+        "agentHint": "New {{agent}} agent (Shift-click or right-click for more)"
       }
     }
   },

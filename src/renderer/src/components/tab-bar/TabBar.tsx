@@ -6,6 +6,7 @@ import type { TabBarItem } from './tab-bar-item-model'
 import { useTabBarRuntimeModel } from './use-tab-bar-runtime-model'
 import { useTabBarCreateMenuController } from './use-tab-bar-create-menu-controller'
 import { usePluginNewFileMenuOptions } from './use-plugin-new-file-menu-options'
+import { useNewTabButtonClickAction } from './use-new-tab-button-click-action'
 import { useTabBarItemProjection } from './use-tab-bar-item-projection'
 import { renderTabBarSurface } from './tab-bar-surface'
 import { useTabBarItemActions } from './use-tab-bar-item-actions'
@@ -60,6 +61,11 @@ function TabBarInner(props: TabBarProps): React.JSX.Element {
     createMenuOptions: pluginCreateMenu.menuOptions,
     handleSelectCreateMenuOption: pluginCreateMenu.onSelectMenuOption
   }
+  const newTabButton = useNewTabButtonClickAction({
+    createMenu,
+    showAgentLaunchItems: props.showAgentLaunchItems,
+    onNewTerminalTab
+  })
   const itemProjection = useTabBarItemProjection({
     props,
     resolvedGroupId: runtime.resolvedGroupId,
@@ -119,6 +125,7 @@ function TabBarInner(props: TabBarProps): React.JSX.Element {
       props,
       runtime,
       createMenu,
+      newTabButton,
       itemProjection,
       tabStripNavigation,
       tabStripDragScroll,
