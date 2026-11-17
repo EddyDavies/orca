@@ -31,20 +31,20 @@ const parentOrder = (rows: readonly { type: string; id: string; parentTabId?: st
   ...new Set(rows.map((row) => (row.type === 'terminal' ? row.parentTabId! : row.id)))
 ]
 
-it('moves a tab pinned on a windowless server to the end of the pinned run, and keeps it there', async () => {
+it('moves a tab pinned on a windowless server to the front of the pinned run, and keeps it there', async () => {
   const { runtime, store } = await headlessRuntime()
 
   await runtime.setMobileSessionTabProps(WORKTREE, { tabId: THIRD_TAB_ID, isPinned: true })
   await runtime.setMobileSessionTabProps(WORKTREE, { tabId: SECOND_TAB_ID, isPinned: true })
 
-  const pinnedFirst = [THIRD_TAB_ID, SECOND_TAB_ID, SURFACE_TAB_ID]
+  const pinnedFirst = [SECOND_TAB_ID, THIRD_TAB_ID, SURFACE_TAB_ID]
   const listed = await runtime.listMobileSessionTabs(WORKTREE)
   expect(tabStrip(listed)).toEqual([pinnedFirst])
   expect(parentOrder(listed.tabs)).toEqual(pinnedFirst)
   expect(store.getSession().tabGroups?.[TEST_WORKTREE_ID]?.[0]?.tabOrder).toEqual(pinnedFirst)
 
-  await runtime.setMobileSessionTabProps(WORKTREE, { tabId: THIRD_TAB_ID, isPinned: false })
+  await runtime.setMobileSessionTabProps(WORKTREE, { tabId: SECOND_TAB_ID, isPinned: false })
 
-  const unpinned = [SECOND_TAB_ID, THIRD_TAB_ID, SURFACE_TAB_ID]
+  const unpinned = [THIRD_TAB_ID, SECOND_TAB_ID, SURFACE_TAB_ID]
   expect(tabStrip(await runtime.listMobileSessionTabs(WORKTREE))).toEqual([unpinned])
 })

@@ -62,6 +62,7 @@ export function reorderProjectedTabOrder(
   return result
 }
 
+/** A tab just pinned leads the pinned run; one just unpinned leads the unpinned run. */
 export function partitionPinnedTabOrder(
   tabOrder: string[],
   tabs: readonly PinnedTab[],
@@ -71,7 +72,9 @@ export function partitionPinnedTabOrder(
   const withoutMoving = dedupeTabOrder(tabOrder).filter((id) => id !== movingTabId)
   const pinnedIds = withoutMoving.filter((id) => tabById.get(id)?.isPinned)
   const unpinnedIds = withoutMoving.filter((id) => !tabById.get(id)?.isPinned)
-  return [...pinnedIds, movingTabId, ...unpinnedIds]
+  return tabById.get(movingTabId)?.isPinned
+    ? [movingTabId, ...pinnedIds, ...unpinnedIds]
+    : [...pinnedIds, movingTabId, ...unpinnedIds]
 }
 
 export function applyTabOrderSortValues(tabs: Tab[], tabOrder: string[]): Tab[] {
