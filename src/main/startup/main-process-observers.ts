@@ -60,6 +60,9 @@ export function initializeMainProcessObservers(): void {
       store.getSettings().keepComputerAwakeWhileAgentsRun
     )
   )
+  state.agentAwakeService.setLidClosedAwakeEnabled(
+    store.getSettings().keepAwakeWithLidClosed === true
+  )
   // Hydrated rows preserve UI only; only this runtime's live hook events may keep the machine awake.
   state.agentAwakeService.setStatuses([])
   state.uninstallRepoMaintenanceIdleGate = installRepoMaintenanceIdleGate({

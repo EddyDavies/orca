@@ -10870,6 +10870,10 @@
           }
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "Seguir funcionando con la tapa cerrada",
+          "lidClosedDescription": "Mientras el modo Activado o Agente mantiene este Mac activo, cerrar la tapa ya no lo pone en suspensión. La pantalla se sigue apagando y bloqueando. Con batería, esto se detiene al {{percent}} % de carga. Un Mac cerrado se calienta más, así que no lo guardes en una mochila.",
+          "modeDescriptionMacLidClosed": "Elige Activado, Agente o Desactivado. El modo Agente evita la suspensión mientras los agentes trabajan, incluso con la tapa cerrada.",
+          "lidNoteMacLidClosed": "Permanece activo con la tapa cerrada hasta que la batería baja al {{percent}} %.",
           "modeTitle": "Mantener la computadora activa",
           "modeDescriptionMac": "Elige Activado, Agente o Desactivado. El modo Agente evita la suspensión por inactividad mientras los agentes trabajan, para que las tareas largas terminen con la tapa abierta. Cerrar la tapa sigue poniendo este Mac en suspensión.",
           "lidNoteMac": "Evita la suspensión por inactividad con la tapa abierta; cerrar la tapa sigue poniendo este Mac en suspensión.",

@@ -223,6 +223,9 @@ export function registerSettingsHandlers(
         normalizeComputerAwakeMode(result.computerAwakeMode, result.keepComputerAwakeWhileAgentsRun)
       )
     }
+    if ('keepAwakeWithLidClosed' in sanitizedArgs) {
+      agentAwakeService?.setLidClosedAwakeEnabled(result.keepAwakeWithLidClosed === true)
+    }
     await getClaudeAgentViewService().reconcile(result)
     const hookSettingChanged =
       ('agentStatusHooksEnabled' in sanitizedArgs &&

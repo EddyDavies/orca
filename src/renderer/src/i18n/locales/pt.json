@@ -8439,6 +8439,10 @@
           "6f7a8b9cad": "Use um caminho relativo (ex.: .orca/worktrees) para um local por projeto, ou um caminho absoluto para uma pasta compartilhada única."
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "Continuar em execução com a tampa fechada",
+          "lidClosedDescription": "Enquanto o modo Ativado ou Agente mantém este Mac ativo, fechar a tampa não o coloca mais em repouso. A tela ainda entra em repouso e é bloqueada. Na bateria, isso para em {{percent}}% de carga. Um Mac fechado esquenta mais, então não o guarde em uma mochila.",
+          "modeDescriptionMacLidClosed": "Escolha Ativado, Agente ou Desativado. O modo Agente impede a suspensão enquanto os agentes trabalham, inclusive com a tampa fechada.",
+          "lidNoteMacLidClosed": "Permanece ativo com a tampa fechada até a bateria cair para {{percent}}%.",
           "modeTitle": "Manter o computador ativo",
           "modeDescriptionWindows": "Escolha Ativado, Agente ou Desativado. O modo Agente permanece ativo enquanto os agentes estão trabalhando; o comportamento ao fechar a tampa segue as configurações de energia deste dispositivo.",
           "modeDescriptionDefault": "Escolha Ativado, Agente ou Desativado. O modo Agente permanece ativo enquanto os agentes estão trabalhando. O Orca também solicita que este dispositivo permaneça ativo quando a tampa é fechada, sujeito à sua política de energia.",

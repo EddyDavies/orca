@@ -11163,6 +11163,10 @@
           "6f7a8b9cad": "Utilisez un chemin relatif (ex. .orca/worktrees) pour un emplacement par projet, ou un chemin absolu pour un dossier partagé unique."
         },
         "agent-awake-copy": {
+          "lidClosedTitle": "Continuer à fonctionner capot fermé",
+          "lidClosedDescription": "Tant que le mode Activé ou Agent maintient ce Mac éveillé, fermer le capot ne le met plus en veille. L'écran se met toujours en veille et se verrouille. Sur batterie, cela s'arrête à {{percent}} % de charge. Un Mac fermé chauffe davantage, ne le rangez donc pas dans un sac.",
+          "modeDescriptionMacLidClosed": "Choisissez Activé, Agent ou Désactivé. Le mode Agent empêche la mise en veille pendant que des agents travaillent, y compris capot fermé.",
+          "lidNoteMacLidClosed": "Reste éveillé capot fermé jusqu'à ce que la batterie descende à {{percent}} %.",
           "modeTitle": "Empêcher la mise en veille de l'ordinateur",
           "modeDescriptionWindows": "Choisissez Activé, Agent ou Désactivé. Le mode Agent reste éveillé tant que des agents travaillent ; le comportement à la fermeture du capot suit les paramètres d'alimentation de cet appareil.",
           "modeDescriptionMac": "Choisissez Activé, Agent ou Désactivé. Le mode Agent empêche la mise en veille pendant que des agents travaillent, pour que les longues tâches se terminent avec le capot ouvert. Fermer le capot met quand même ce Mac en veille.",

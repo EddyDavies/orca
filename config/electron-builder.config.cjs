@@ -534,6 +534,11 @@ module.exports = {
         'orca-process-footprint',
         context.packager
       )
+      await signMacStandaloneHelper(
+        join(resourcesDir, '..', 'MacOS', 'orca-lid-awake'),
+        'orca-lid-awake',
+        context.packager
+      )
       await packageMacTerminalHost(join(resourcesDir, '..', '..'), context)
     }
   },
@@ -657,6 +662,10 @@ module.exports = {
       {
         from: 'native/process-footprint-macos/.build/release/orca-process-footprint',
         to: 'MacOS/orca-process-footprint'
+      },
+      {
+        from: 'native/lid-awake-macos/.build/release/orca-lid-awake',
+        to: 'MacOS/orca-lid-awake'
       }
     ],
     target: [
