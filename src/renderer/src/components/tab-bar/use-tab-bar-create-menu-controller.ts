@@ -108,7 +108,7 @@ export function useTabBarCreateMenuController({
       state.activeTabId &&
       state.activeTabId !== previousActiveTabId
     ) {
-      focusTerminalTabSurface(state.activeTabId)
+      focusTerminalTabSurface(state.activeTabId, null, { refreshImeContext: true })
       return
     }
     if (now >= expiresAt) {
@@ -131,7 +131,9 @@ export function useTabBarCreateMenuController({
     })
   }
   const queueTerminalTabFocusAfterNewTabMenuClose = (tabId: string): void =>
-    queueFocusAfterNewTabMenuClose(() => focusTerminalTabSurface(tabId))
+    queueFocusAfterNewTabMenuClose(() =>
+      focusTerminalTabSurface(tabId, null, { refreshImeContext: true })
+    )
   const queueFocusAfterNewTabMenuClose = (focus: () => void, synchronous?: true): void => {
     clearPendingNewTabMenuFocusAnimation()
     clearPendingNewTabMenuFocusRetry()

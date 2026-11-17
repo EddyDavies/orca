@@ -2,7 +2,7 @@ import { useRef, useCallback, useState } from 'react'
 import { useAppStore } from '@/store'
 import { useAudioCapture } from '@/hooks/use-audio-capture'
 import { DictationIndicator } from './DictationIndicator'
-import { captureInsertionTarget } from './dictation-insertion-target'
+import { captureInsertionTarget, tabFocusHandoffLanded } from './dictation-insertion-target'
 import { captureDictationContext } from './dictation-context'
 import { dictationPillAnchorFor, type DictationPillAnchor } from './dictation-pill-anchor'
 import {
@@ -218,6 +218,7 @@ export function DictationController() {
       return
     }
 
+    await tabFocusHandoffLanded()
     if (!(await readyToRecord(settings.voice)) || !canStartDictation(sessionRef.current.phase)) {
       return
     }

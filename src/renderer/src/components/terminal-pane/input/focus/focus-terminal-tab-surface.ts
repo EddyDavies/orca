@@ -1,4 +1,7 @@
-import { refreshTerminalImeInputContext } from '@/components/terminal-pane/input/ime/terminal-ime-input-context-refresh'
+import {
+  refreshTerminalImeInputContext,
+  scheduleNextFrame
+} from '@/components/terminal-pane/input/ime/terminal-ime-input-context-refresh'
 import { UNCOVERED_TERMINAL_LEAF_SELECTOR } from '@/components/terminal-pane/chat/native-chat-covered-pane'
 import { requestNativeChatComposerFocus } from '@/components/native-chat/composer/focus/native-chat-composer-focus-intent'
 
@@ -8,6 +11,21 @@ function cssAttributeString(value: string): string {
 }
 
 let pendingFocusFrameIds: number[] = []
+
+type PendingTabFocus = { landed: Promise<void>; settle: () => void; refreshing: boolean }
+let pendingTabFocus: PendingTabFocus | null = null
+
+/** Input that starts mid-handoff (dictation) waits on this so it lands in the new tab, not the one it left. */
+export function pendingTerminalTabFocus(): Promise<void> | null {
+  return pendingTabFocus?.landed ?? null
+}
+
+function settlePendingTabFocus(handoff: PendingTabFocus | null): void {
+  handoff?.settle()
+  if (pendingTabFocus === handoff) {
+    pendingTabFocus = null
+  }
+}
 
 type FocusTerminalTabSurfaceOptions = {
   onlyIfFocusUnclaimed?: boolean
@@ -27,10 +45,19 @@ function focusTerminalHelper(helper: HTMLElement, options: FocusTerminalTabSurfa
   }
   helper.focus()
   if (options.refreshImeContext) {
+    const handoff = pendingTabFocus
     // Blur/refocus refreshes stale macOS text-input context retained by long-hidden xterms.
-    refreshTerminalImeInputContext(helper, {
-      onRefocusSkipped: options.onImeRefocusSkipped
+    const refreshing = refreshTerminalImeInputContext(helper, {
+      onRefocusSkipped: options.onImeRefocusSkipped,
+      scheduleRefocus: (refocus) =>
+        scheduleNextFrame(() => {
+          refocus()
+          settlePendingTabFocus(handoff)
+        })
     })
+    if (handoff) {
+      handoff.refreshing = refreshing
+    }
   }
 }
 
@@ -41,6 +68,7 @@ function cancelPendingFocusFrames(): void {
     }
   }
   pendingFocusFrameIds = []
+  settlePendingTabFocus(pendingTabFocus)
 }
 
 function canUseSinglePaneStaleLeafFallback(tabId: string, leafId: string): boolean {
@@ -58,10 +86,21 @@ export function focusTerminalTabSurface(
   options: FocusTerminalTabSurfaceOptions = {}
 ): void {
   cancelPendingFocusFrames()
+  let settle = (): void => {}
+  const landed = new Promise<void>((resolve) => {
+    settle = resolve
+  })
+  const handoff: PendingTabFocus = { landed, settle, refreshing: false }
+  pendingTabFocus = handoff
   const firstFrameId = requestAnimationFrame(() => {
     pendingFocusFrameIds = pendingFocusFrameIds.filter((frameId) => frameId !== firstFrameId)
     const secondFrameId = requestAnimationFrame(() => {
       pendingFocusFrameIds = pendingFocusFrameIds.filter((frameId) => frameId !== secondFrameId)
+      queueMicrotask(() => {
+        if (!handoff.refreshing) {
+          settlePendingTabFocus(handoff)
+        }
+      })
       // A queued focus may run after inline rename mounts; do not blur and prematurely commit its input.
       if (
         options.shouldFocus?.() === false ||
