@@ -10,6 +10,7 @@ import {
   buildHeadlessTabGroupMove,
   buildHeadlessTabGroupSplit
 } from '../../../shared/workspace-layout/tab-groups/tab-group-moves'
+import { partitionPinnedTabOrder } from '../../../shared/workspace-layout/tab-groups/tab-order'
 import { randomUUID } from 'node:crypto'
 import { withSelectedTabs } from './headless-tab-group-selection'
 import type { TabGroupLayoutNode } from '../../../shared/workspace-layout/tab-groups/tab-types'
@@ -50,7 +51,56 @@ export abstract class RuntimeHeadlessTabGroups extends RuntimeHeadlessTabPropert
       throw new Error('tab_not_found')
     }
     const targetGroup = this.requireHeadlessTargetGroup(snapshot, move.targetGroupId)
-    const tabOrder = this.normalizeMobileSessionTabOrder(snapshot, targetGroup, move.tabOrder)
+    this.reorderHeadlessTabGroup(
+      worktreeId,
+      snapshot,
+      targetGroup,
+      this.normalizeMobileSessionTabOrder(snapshot, targetGroup, move.tabOrder)
+    )
+    return { moved: true }
+  }
+
+  // No window partitions the strip here, so the host moves a tab as the tab bar would on pin and unpin.
+  protected override applyHeadlessSessionTabPropsToSnapshot(
+    worktreeId: string,
+    tabId: string,
+    props: Parameters<RuntimeHeadlessTabProperties['applyHeadlessSessionTabPropsToSnapshot']>[2]
+  ): void {
+    const isPinned = (): boolean =>
+      this.mobileSessionTabsByWorktree
+        .get(worktreeId)
+        ?.tabs.some((tab) => this.getMobileSessionTopLevelTabId(tab) === tabId && tab.isPinned) ===
+      true
+    const wasPinned = isPinned()
+    super.applyHeadlessSessionTabPropsToSnapshot(worktreeId, tabId, props)
+    const snapshot = this.mobileSessionTabsByWorktree.get(worktreeId)
+    if (!snapshot || isPinned() === wasPinned) {
+      return
+    }
+    const group = this.toMobileSessionTabsResult(snapshot).tabGroups?.find((candidate) =>
+      candidate.tabOrder.includes(tabId)
+    )
+    if (!group) {
+      return
+    }
+    const pins = snapshot.tabs.map((tab) => ({
+      id: this.getMobileSessionTopLevelTabId(tab),
+      isPinned: tab.isPinned
+    }))
+    this.reorderHeadlessTabGroup(
+      worktreeId,
+      snapshot,
+      group,
+      partitionPinnedTabOrder(group.tabOrder, pins, tabId)
+    )
+  }
+
+  private reorderHeadlessTabGroup(
+    worktreeId: string,
+    snapshot: RuntimeMobileSessionTabsSnapshot,
+    targetGroup: RuntimeMobileSessionTabGroup,
+    tabOrder: string[]
+  ): void {
     const orderIndexByParentTabId = new Map(tabOrder.map((tabId, index) => [tabId, index]))
     const nextTabs = [...snapshot.tabs].sort((a, b) => {
       const aParent = a.type === 'terminal' ? a.parentTabId : a.id
@@ -76,7 +126,6 @@ export abstract class RuntimeHeadlessTabGroups extends RuntimeHeadlessTabPropert
     this.persistHeadlessTabGroups(worktreeId, nextGroups, snapshot.tabGroupLayout)
     this.storeMobileSessionSnapshot(worktreeId, nextSnapshot)
     this.emitMobileSessionTabsSnapshot(nextSnapshot)
-    return { moved: true }
   }
 
   // Persist headless split groups or snapshot rebuilds coalesce them back into one.
