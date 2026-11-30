@@ -7390,7 +7390,22 @@
         },
         "HiddenWorktreeRecoveryList": {
           "64e6f53f05": "소스를 활성화하지 않고 하나만 표시합니다.",
-          "showWorktree": "{{value1}}의 {{value0}} 표시"
+          "showWorktree": "{{value1}}의 {{value0}} 표시",
+          "groupBy": "숨긴 worktree 그룹화 기준",
+          "groupByStatus": "상태별",
+          "groupByLocation": "위치별",
+          "groupByTopic": "주제별",
+          "statusOpenPr": "열린 PR",
+          "statusDraftPr": "초안 PR",
+          "statusActive": "Orca에서 열림, PR 없음",
+          "statusNoPr": "PR 없음",
+          "statusMerged": "병합됨",
+          "statusClosed": "닫힘",
+          "locationClaudeAgent": "Claude 에이전트 worktree · {{value0}}",
+          "locationOrcaWorkspace": "Orca 워크스페이스 폴더 · {{value0}}",
+          "topicOther": "기타",
+          "active": "활성",
+          "activeHint": "Orca 터미널 또는 에이전트가 여기서 실행 중입니다"
         },
         "WorktreeVisibilityDialog": {
           "83a5ba8dd1": "Orca 외부 워크트리",

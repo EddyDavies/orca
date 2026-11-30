@@ -8188,7 +8188,22 @@
         },
         "HiddenWorktreeRecoveryList": {
           "64e6f53f05": "Kaynağını etkinleştirmeden birini gösterin.",
-          "showWorktree": "{{value1}} konumundaki {{value0}} öğesini göster"
+          "showWorktree": "{{value1}} konumundaki {{value0}} öğesini göster",
+          "groupBy": "Gizli worktree'leri gruplandır",
+          "groupByStatus": "Duruma göre",
+          "groupByLocation": "Konuma göre",
+          "groupByTopic": "Konuya göre",
+          "statusOpenPr": "Açık PR",
+          "statusDraftPr": "Taslak PR",
+          "statusActive": "Orca'da açık, PR yok",
+          "statusNoPr": "PR yok",
+          "statusMerged": "Birleştirildi",
+          "statusClosed": "Kapatıldı",
+          "locationClaudeAgent": "Claude ajanı worktree'leri · {{value0}}",
+          "locationOrcaWorkspace": "Orca çalışma alanı klasörü · {{value0}}",
+          "topicOther": "Diğer",
+          "active": "Etkin",
+          "activeHint": "Burada bir Orca terminali veya ajanı çalışıyor"
         },
         "WorktreeVisibilityDialog": {
           "83a5ba8dd1": "Orca dışı worktree'ler",

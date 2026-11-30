@@ -7281,7 +7281,22 @@
         },
         "HiddenWorktreeRecoveryList": {
           "64e6f53f05": "ソースを有効にせずに個別に表示します。",
-          "showWorktree": "{{value1}} の {{value0}} を表示"
+          "showWorktree": "{{value1}} の {{value0}} を表示",
+          "groupBy": "非表示のワークツリーのグループ化",
+          "groupByStatus": "ステータス別",
+          "groupByLocation": "場所別",
+          "groupByTopic": "トピック別",
+          "statusOpenPr": "オープンな PR",
+          "statusDraftPr": "ドラフト PR",
+          "statusActive": "Orca で開いている (PR なし)",
+          "statusNoPr": "PR なし",
+          "statusMerged": "マージ済み",
+          "statusClosed": "クローズ済み",
+          "locationClaudeAgent": "Claude Agent のワークツリー · {{value0}}",
+          "locationOrcaWorkspace": "Orca ワークスペースフォルダー · {{value0}}",
+          "topicOther": "その他",
+          "active": "アクティブ",
+          "activeHint": "Orca のターミナルまたは Agent がここで実行中です"
         },
         "WorktreeVisibilityDialog": {
           "83a5ba8dd1": "Orca 以外のワークツリー",

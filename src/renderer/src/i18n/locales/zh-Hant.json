@@ -8050,7 +8050,22 @@
         },
         "HiddenWorktreeRecoveryList": {
           "64e6f53f05": "顯示一個而不啟用其來源。",
-          "showWorktree": "顯示位於 {{value1}} 的 {{value0}}"
+          "showWorktree": "顯示位於 {{value1}} 的 {{value0}}",
+          "groupBy": "隱藏工作樹分組方式",
+          "groupByStatus": "依狀態",
+          "groupByLocation": "依位置",
+          "groupByTopic": "依主題",
+          "statusOpenPr": "開啟的 PR",
+          "statusDraftPr": "草稿 PR",
+          "statusActive": "已在 Orca 中開啟，無 PR",
+          "statusNoPr": "無 PR",
+          "statusMerged": "已合併",
+          "statusClosed": "已關閉",
+          "locationClaudeAgent": "Claude 代理工作樹 · {{value0}}",
+          "locationOrcaWorkspace": "Orca 工作區資料夾 · {{value0}}",
+          "topicOther": "其他",
+          "active": "使用中",
+          "activeHint": "此處有 Orca 終端機或代理正在執行"
         },
         "WorktreeVisibilityDialog": {
           "83a5ba8dd1": "非 Orca 工作樹",

@@ -8511,7 +8511,22 @@
         },
         "HiddenWorktreeRecoveryList": {
           "64e6f53f05": "Показать одну копию, не включая её источник.",
-          "showWorktree": "Показать {{value0}} по пути {{value1}}"
+          "showWorktree": "Показать {{value0}} по пути {{value1}}",
+          "groupBy": "Группировать скрытые worktree по",
+          "groupByStatus": "По статусу",
+          "groupByLocation": "По расположению",
+          "groupByTopic": "По теме",
+          "statusOpenPr": "Открытый PR",
+          "statusDraftPr": "Черновик PR",
+          "statusActive": "Открыт в Orca, без PR",
+          "statusNoPr": "Без PR",
+          "statusMerged": "Слит",
+          "statusClosed": "Закрыт",
+          "locationClaudeAgent": "Worktree агентов Claude · {{value0}}",
+          "locationOrcaWorkspace": "Папка рабочего пространства Orca · {{value0}}",
+          "topicOther": "Прочее",
+          "active": "Активен",
+          "activeHint": "Здесь работает терминал или агент Orca"
         },
         "WorktreeVisibilityDialog": {
           "83a5ba8dd1": "Рабочие деревья, созданные вне Orca",

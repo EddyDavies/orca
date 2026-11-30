@@ -8193,7 +8193,22 @@
         },
         "HiddenWorktreeRecoveryList": {
           "64e6f53f05": "Einen Worktree anzeigen, ohne seine Quelle zu aktivieren.",
-          "showWorktree": "{{value0}} unter {{value1}} anzeigen"
+          "showWorktree": "{{value0}} unter {{value1}} anzeigen",
+          "groupBy": "Ausgeblendete Worktrees gruppieren nach",
+          "groupByStatus": "Nach Status",
+          "groupByLocation": "Nach Speicherort",
+          "groupByTopic": "Nach Thema",
+          "statusOpenPr": "Offener PR",
+          "statusDraftPr": "PR-Entwurf",
+          "statusActive": "In Orca offen, kein PR",
+          "statusNoPr": "Kein PR",
+          "statusMerged": "Gemergt",
+          "statusClosed": "Geschlossen",
+          "locationClaudeAgent": "Worktrees von Claude-Agenten · {{value0}}",
+          "locationOrcaWorkspace": "Orca-Workspace-Ordner · {{value0}}",
+          "topicOther": "Sonstige",
+          "active": "Aktiv",
+          "activeHint": "Hier läuft ein Orca-Terminal oder -Agent"
         },
         "WorktreeVisibilityDialog": {
           "83a5ba8dd1": "Nicht von Orca erstellte Worktrees",
