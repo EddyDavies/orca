@@ -1,6 +1,7 @@
 import type { PreloadApi } from '../../../../../preload/api-types'
 import { holdBrowserAttachmentFiles } from '@/lib/files/drop/browser-attachment-files'
 import { resolveRuntimeFilePath } from '../workspaces/web-runtime-worktree-catalog'
+import { normalizeOsAppLinkUrl } from '../../../../../shared/app-links/os-app-link-url'
 
 async function pathExistsOnRuntime(path: string): Promise<boolean> {
   try {
@@ -23,6 +24,19 @@ function pickBrowserFiles(): Promise<File[]> {
   })
 }
 
+// Why a frame: a new tab would stay behind, empty, once the browser hands the link to its app.
+function openAppLinkInHiddenFrame(rawUrl: string): void {
+  const url = normalizeOsAppLinkUrl(rawUrl)
+  if (!url) {
+    return
+  }
+  const frame = document.createElement('iframe')
+  frame.hidden = true
+  frame.src = url
+  document.body.appendChild(frame)
+  window.setTimeout(() => frame.remove(), 1000)
+}
+
 export function createShellApi(): NonNullable<Partial<PreloadApi>['shell']> {
   const openResult = { ok: true } as const
   return {
@@ -31,6 +45,7 @@ export function createShellApi(): NonNullable<Partial<PreloadApi>['shell']> {
     openInFileManager: () => Promise.resolve(openResult),
     openInExternalEditor: () => Promise.resolve(openResult),
     openUrl: (url) => Promise.resolve(window.open(url, '_blank', 'noopener,noreferrer') as never),
+    openAppLink: (url) => Promise.resolve(openAppLinkInHiddenFrame(url)),
     openFilePath: () => Promise.resolve(false),
     openFileUri: (uri) => {
       window.open(uri, '_blank', 'noopener,noreferrer')

@@ -221,6 +221,22 @@ describe('terminal path helpers', () => {
     expect(osc).toEqual({ kind: 'file-url', target: { filePath, line, column } })
   })
 
+  it('hands only allowlisted app schemes on an OSC hyperlink to the operating system', () => {
+    const classify = (target: string) =>
+      classifyTerminalOscLinkTarget(target, { windowsPathsFirst: true, allowUncHost: true })
+    expect(classify('orcaws://open?ws=04e9%3A%3A%2Fhome%2Fdev%2Forca&name=orca')).toEqual({
+      kind: 'app-link',
+      url: 'orcaws://open?ws=04e9%3A%3A%2Fhome%2Fdev%2Forca&name=orca'
+    })
+    expect(classify('orca://worktree?id=abc')).toEqual({
+      kind: 'app-link',
+      url: 'orca://worktree?id=abc'
+    })
+    for (const target of ['vscode://file/etc/passwd', 'ms-msdt://x', 'javascript:alert(1)']) {
+      expect(classify(target)).toBeNull()
+    }
+  })
+
   it('does not read a malformed URL OSC hyperlink target as a path', () => {
     const osc = classifyTerminalOscLinkTarget('https://exa mple.com', {
       windowsPathsFirst: false,
