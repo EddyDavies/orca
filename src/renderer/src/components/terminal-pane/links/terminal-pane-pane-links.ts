@@ -15,6 +15,9 @@ import {
   installFilePathLinkClickFallback
 } from './files/terminal-link-handlers'
 import { createTerminalHandleLinkProvider } from './handles/terminal-handle-links'
+import { createTerminalAppLinkProvider } from './app-links/terminal-app-link-provider'
+import { normalizeOsAppLinkUrl } from '../../../../../shared/app-links/os-app-link-url'
+import { getTerminalAppLinkOpenHint } from './terminal-link-open-hints'
 import { installTerminalLinkifierClickPriming } from './gestures/terminal-linkifier-click-priming'
 import { installTerminalLinkPointerGesture } from './gestures/terminal-link-pointer-gesture'
 import { installHttpLinkClickFallback } from './http/terminal-url-link-hit-testing'
@@ -88,19 +91,25 @@ export function installTerminalPaneLinkHandling(context: PaneLinkContext): void 
       createFilePathLinkProvider(pane.id, linkDeps, pane.linkTooltip, fileOpenLinkHint)
     )
   )
-  refs.terminalHandleLinkDisposablesRef.current.set(
-    pane.id,
-    pane.terminal.registerLinkProvider(
-      createTerminalHandleLinkProvider({
-        getTerminal: () =>
-          managerRef.current?.getPanes().find((candidate) => candidate.id === pane.id)?.terminal ??
-          null,
-        getRuntimeEnvironmentId: () => linkDeps.getRuntimeEnvironmentIdForPane?.(pane.id) ?? null,
-        linkTooltip: pane.linkTooltip,
-        getLinkActionContext: () => getLinkActionContext(pane.id)
-      })
-    )
+  const handleLinks = pane.terminal.registerLinkProvider(
+    createTerminalHandleLinkProvider({
+      getTerminal: () =>
+        managerRef.current?.getPanes().find((candidate) => candidate.id === pane.id)?.terminal ??
+        null,
+      getRuntimeEnvironmentId: () => linkDeps.getRuntimeEnvironmentIdForPane?.(pane.id) ?? null,
+      linkTooltip: pane.linkTooltip,
+      getLinkActionContext: () => getLinkActionContext(pane.id)
+    })
   )
+  const appLinks = pane.terminal.registerLinkProvider(
+    createTerminalAppLinkProvider(pane.terminal, pane.linkTooltip)
+  )
+  refs.terminalHandleLinkDisposablesRef.current.set(pane.id, {
+    dispose: () => {
+      handleLinks.dispose()
+      appLinks.dispose()
+    }
+  })
   refs.linkifierClickPrimingDisposablesRef.current.set(
     pane.id,
     installTerminalLinkifierClickPriming(pane.terminal)
@@ -199,7 +208,9 @@ export function installTerminalPaneLinkHandling(context: PaneLinkContext): void 
     hover: (_event, text) => {
       oscTooltipHoverToken += 1
       const hoverToken = oscTooltipHoverToken
-      const hint = getUrlOpenLinkHint(pane.id)
+      const hint = normalizeOsAppLinkUrl(text)
+        ? getTerminalAppLinkOpenHint()
+        : getUrlOpenLinkHint(pane.id)
       pane.linkTooltip.textContent = `${text} (${hint})`
       pane.linkTooltip.style.display = ''
       void formatTerminalUrlTooltip(text, hint, getHttpLinkSourceOwnerForPane(pane.id)).then(

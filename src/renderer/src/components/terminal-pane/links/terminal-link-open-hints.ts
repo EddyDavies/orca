@@ -38,6 +38,10 @@ export function getTerminalHtmlFileOpenHint(
   })
 }
 
+export function getTerminalAppLinkOpenHint(): string {
+  return isMacPlatform() ? '⌘+click to open in its app' : 'Ctrl+click to open in its app'
+}
+
 export type TerminalUrlOpenHintOptions = {
   openLinksInApp?: boolean
   modifierInverts?: boolean

@@ -6,9 +6,12 @@ import {
 } from './terminal-file-url-target'
 import { toParsedTerminalFileLink } from './terminal-file-link-detection-ranges'
 import type { ParsedTerminalFileLink } from './terminal-links'
+import { normalizeOsAppLinkUrl } from '../../app-links/os-app-link-url'
 
 export type TerminalOscLinkTarget =
   | { kind: 'url'; url: string }
+  /** An allowlisted link the operating system hands to another app, on the machine showing the terminal. */
+  | { kind: 'app-link'; url: string }
   | { kind: 'file-url'; target: TerminalFileUrlTarget }
   | { kind: 'path'; link: ParsedTerminalFileLink }
 
@@ -54,7 +57,8 @@ export function classifyTerminalOscLinkTarget(
     return { kind: 'url', url: parsed.toString() }
   }
   if (parsed.protocol !== 'file:') {
-    return null
+    const appLink = normalizeOsAppLinkUrl(rawText)
+    return appLink ? { kind: 'app-link', url: appLink } : null
   }
   const target = resolveTerminalFileUrlTarget(parsed, { allowUncHost: options.allowUncHost })
   return target ? { kind: 'file-url', target } : null

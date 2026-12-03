@@ -7,7 +7,10 @@ import { isWindowsAbsolutePathLike } from '../../../../../shared/file-access/cro
 import { WINDOWS_DRIVE_PATH_PREFIX } from '../../../../../shared/file-links/file-uri-path'
 import type { LinkHandlerDeps } from './files/terminal-link-handlers'
 import { classifyTerminalOscLinkTarget } from '../../../../../shared/terminal/links/terminal-osc-link-target'
-import { isTerminalOwnedLinkGesture } from './gestures/terminal-link-activation'
+import {
+  isTerminalLinkDirectActivation,
+  isTerminalOwnedLinkGesture
+} from './gestures/terminal-link-activation'
 import { handleTerminalHttpLink } from './http/terminal-url-link-hit-testing'
 import type { HttpLinkSourceOwner } from '@/lib/browser/navigation/http-link-routing'
 import type { TerminalLinkActionContext } from './terminal-link-action-request'
@@ -70,6 +73,15 @@ export function handleOscLink(
       isWindowsAbsolutePathLike(deps.worktreePath) &&
       !deps.runtimeEnvironmentId
   })
+  if (target?.kind === 'app-link') {
+    // Why direct only: the link starts another app, which the destination popover cannot offer.
+    if (!isTerminalLinkDirectActivation(event)) {
+      return false
+    }
+    // Why the window's own shell: the app that owns the link runs here, also for a paired server's terminal.
+    void window.api.shell.openAppLink(target.url).catch(() => undefined)
+    return finish(true)
+  }
   if (target?.kind === 'url') {
     return finish(
       handleTerminalHttpLink(target.url, mouseEvent, {
