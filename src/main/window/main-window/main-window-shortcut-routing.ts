@@ -5,7 +5,10 @@ import {
   toModifierDoubleTapEvent
 } from '../../../shared/keybindings/modifier-double-tap-detector'
 import { normalizeTerminalShortcutPolicy } from '../../../shared/keybindings/effective'
-import { keybindingMatchesAction } from '../../../shared/keybindings/matching'
+import {
+  keybindingMatchesAction,
+  keybindingMatchesInput
+} from '../../../shared/keybindings/matching'
 import { keyTokenFromInput } from '../../../shared/keybindings/input-key-identities'
 import type { KeybindingMatchOptions, KeybindingOverrides } from '../../../shared/keybindings/types'
 import {
@@ -101,7 +104,19 @@ export function installMainWindowShortcutRouting(args: {
     return true
   }
 
+  let ignoringCloseShortcut = false
   mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (process.platform === 'darwin') {
+      // Keep Cmd+W out of native Close Window while the renderer routes it to the focused tab or pane.
+      const ignore =
+        input.type === 'keyDown' &&
+        input.meta &&
+        keybindingMatchesInput('Mod+W', input, process.platform)
+      if (ignore !== ignoringCloseShortcut) {
+        mainWindow.webContents.setIgnoreMenuShortcuts(ignore)
+        ignoringCloseShortcut = ignore
+      }
+    }
     if (event.defaultPrevented) {
       doubleTapDetector.reset()
       return
